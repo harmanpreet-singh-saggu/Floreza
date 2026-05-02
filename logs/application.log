@@ -1,0 +1,772 @@
+2026-05-02T15:51:57.755+05:30  INFO 24632 --- [restartedMain] c.e.Shopify.demo.ShopifyApplication      : Starting ShopifyApplication using Java 19.0.1 with PID 24632 (C:\Users\DELL\Documents\NetBeansProjects\Shopify\target\classes started by DELL in C:\Users\DELL\Documents\NetBeansProjects\Shopify)
+2026-05-02T15:51:57.766+05:30  INFO 24632 --- [restartedMain] c.e.Shopify.demo.ShopifyApplication      : No active profile set, falling back to 1 default profile: "default"
+2026-05-02T15:51:57.837+05:30  INFO 24632 --- [restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2026-05-02T15:51:57.837+05:30  INFO 24632 --- [restartedMain] .e.DevToolsPropertyDefaultsPostProcessor : For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2026-05-02T15:52:01.876+05:30  INFO 24632 --- [restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-05-02T15:52:02.098+05:30  INFO 24632 --- [restartedMain] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 211 ms. Found 21 JPA repository interfaces.
+2026-05-02T15:52:03.648+05:30  INFO 24632 --- [restartedMain] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port(s): 8080 (http)
+2026-05-02T15:52:03.663+05:30  INFO 24632 --- [restartedMain] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-05-02T15:52:03.663+05:30  INFO 24632 --- [restartedMain] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.8]
+2026-05-02T15:52:03.888+05:30  INFO 24632 --- [restartedMain] org.apache.jasper.servlet.TldScanner     : At least one JAR was scanned for TLDs yet contained no TLDs. Enable debug logging for this logger for a complete list of JARs that were scanned but no TLDs were found in them. Skipping unneeded JARs during scanning can improve startup time and JSP compilation time.
+2026-05-02T15:52:03.894+05:30  INFO 24632 --- [restartedMain] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-05-02T15:52:03.895+05:30  INFO 24632 --- [restartedMain] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 6057 ms
+2026-05-02T15:52:04.030+05:30  INFO 24632 --- [restartedMain] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-05-02T15:52:04.120+05:30  INFO 24632 --- [restartedMain] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.2.2.Final
+2026-05-02T15:52:04.123+05:30  INFO 24632 --- [restartedMain] org.hibernate.cfg.Environment            : HHH000406: Using bytecode reflection optimizer
+2026-05-02T15:52:04.337+05:30  INFO 24632 --- [restartedMain] o.h.b.i.BytecodeProviderInitiator        : HHH000021: Bytecode provider name : bytebuddy
+2026-05-02T15:52:04.538+05:30  INFO 24632 --- [restartedMain] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-05-02T15:52:04.564+05:30  INFO 24632 --- [restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-05-02T15:52:04.568+05:30  WARN 24632 --- [restartedMain] c.zaxxer.hikari.util.DriverDataSource    : Registered driver with driverClassName=com.mysql.jdbc.Driver was not found, trying direct instantiation.
+2026-05-02T15:52:05.319+05:30  INFO 24632 --- [restartedMain] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@4fa83369
+2026-05-02T15:52:05.322+05:30  INFO 24632 --- [restartedMain] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-05-02T15:52:05.461+05:30  INFO 24632 --- [restartedMain] org.hibernate.orm.dialect                : HHH035001: Using dialect: org.hibernate.dialect.MySQLDialect, version: 8.0.32
+2026-05-02T15:52:05.791+05:30  INFO 24632 --- [restartedMain] o.h.b.i.BytecodeProviderInitiator        : HHH000021: Bytecode provider name : bytebuddy
+2026-05-02T15:52:06.930+05:30  INFO 24632 --- [restartedMain] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000490: Using JtaPlatform implementation: [org.hibernate.engine.transaction.jta.platform.internal.NoJtaPlatform]
+2026-05-02T15:52:11.304+05:30  INFO 24632 --- [restartedMain] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-05-02T15:52:11.684+05:30  INFO 24632 --- [restartedMain] o.s.d.j.r.query.QueryEnhancerFactory     : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-05-02T15:52:12.540+05:30  WARN 24632 --- [restartedMain] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-05-02T15:52:12.835+05:30  INFO 24632 --- [restartedMain] o.s.s.web.DefaultSecurityFilterChain     : Will secure any request with [org.springframework.security.web.session.DisableEncodeUrlFilter@2fa4b95d, org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter@62359125, org.springframework.security.web.context.SecurityContextHolderFilter@40140f58, org.springframework.security.web.header.HeaderWriterFilter@569215c2, org.springframework.security.web.authentication.logout.LogoutFilter@707ec6cd, org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter@484f9123, org.springframework.security.web.savedrequest.RequestCacheAwareFilter@60027cc8, org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter@32003aa5, org.springframework.security.web.authentication.AnonymousAuthenticationFilter@5647c2c9, org.springframework.security.web.access.ExceptionTranslationFilter@24fc0549, org.springframework.security.web.access.intercept.AuthorizationFilter@519399fd]
+2026-05-02T15:52:13.233+05:30  INFO 24632 --- [restartedMain] o.s.b.d.a.OptionalLiveReloadServer       : LiveReload server is running on port 35729
+2026-05-02T15:52:13.305+05:30  INFO 24632 --- [restartedMain] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port(s): 8080 (http) with context path ''
+2026-05-02T15:52:13.318+05:30  INFO 24632 --- [restartedMain] c.e.Shopify.demo.ShopifyApplication      : Started ShopifyApplication in 16.042 seconds (process running for 16.624)
+2026-05-02T15:52:59.075+05:30  INFO 24632 --- [http-nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-05-02T15:52:59.076+05:30  INFO 24632 --- [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-05-02T15:52:59.078+05:30  INFO 24632 --- [http-nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 2 ms
+2026-05-02T15:52:59.129+05:30  INFO 24632 --- [http-nio-8080-exec-1] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:52:59.130+05:30  INFO 24632 --- [http-nio-8080-exec-1] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:53:00.006+05:30  INFO 24632 --- [http-nio-8080-exec-5] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:53:00.007+05:30  INFO 24632 --- [http-nio-8080-exec-2] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:53:00.007+05:30  INFO 24632 --- [http-nio-8080-exec-5] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:53:00.007+05:30  INFO 24632 --- [http-nio-8080-exec-2] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:53:00.007+05:30  INFO 24632 --- [http-nio-8080-exec-6] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:53:00.007+05:30  INFO 24632 --- [http-nio-8080-exec-6] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:53:00.007+05:30  INFO 24632 --- [http-nio-8080-exec-3] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:53:00.008+05:30  INFO 24632 --- [http-nio-8080-exec-3] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:53:00.008+05:30  INFO 24632 --- [http-nio-8080-exec-4] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:53:00.008+05:30  INFO 24632 --- [http-nio-8080-exec-4] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:53:00.081+05:30  INFO 24632 --- [http-nio-8080-exec-8] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:53:00.082+05:30  INFO 24632 --- [http-nio-8080-exec-8] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:53:00.083+05:30  INFO 24632 --- [http-nio-8080-exec-7] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:53:00.083+05:30  INFO 24632 --- [http-nio-8080-exec-7] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:53:00.103+05:30  INFO 24632 --- [http-nio-8080-exec-9] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:53:00.104+05:30  INFO 24632 --- [http-nio-8080-exec-9] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:53:00.129+05:30  INFO 24632 --- [http-nio-8080-exec-10] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:53:00.129+05:30  INFO 24632 --- [http-nio-8080-exec-10] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:53:00.139+05:30  INFO 24632 --- [http-nio-8080-exec-5] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:53:00.139+05:30  INFO 24632 --- [http-nio-8080-exec-5] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:53:00.156+05:30  INFO 24632 --- [http-nio-8080-exec-2] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:53:00.156+05:30  INFO 24632 --- [http-nio-8080-exec-2] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:53:00.171+05:30  INFO 24632 --- [http-nio-8080-exec-3] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:53:00.171+05:30  INFO 24632 --- [http-nio-8080-exec-3] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:53:00.242+05:30  INFO 24632 --- [http-nio-8080-exec-6] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:53:00.242+05:30  INFO 24632 --- [http-nio-8080-exec-6] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:53:00.255+05:30  INFO 24632 --- [http-nio-8080-exec-1] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:53:00.255+05:30  INFO 24632 --- [http-nio-8080-exec-1] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:53:00.272+05:30  INFO 24632 --- [http-nio-8080-exec-7] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:53:00.273+05:30  INFO 24632 --- [http-nio-8080-exec-7] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:53:00.286+05:30  INFO 24632 --- [http-nio-8080-exec-8] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:53:00.286+05:30  INFO 24632 --- [http-nio-8080-exec-8] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:53:00.302+05:30  INFO 24632 --- [http-nio-8080-exec-9] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:53:00.302+05:30  INFO 24632 --- [http-nio-8080-exec-9] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:53:00.314+05:30  INFO 24632 --- [http-nio-8080-exec-10] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:53:00.314+05:30  INFO 24632 --- [http-nio-8080-exec-10] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:53:00.327+05:30  INFO 24632 --- [http-nio-8080-exec-5] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:53:00.328+05:30  INFO 24632 --- [http-nio-8080-exec-5] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:53:00.344+05:30  INFO 24632 --- [http-nio-8080-exec-4] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:53:00.345+05:30  INFO 24632 --- [http-nio-8080-exec-4] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:53:00.347+05:30  INFO 24632 --- [http-nio-8080-exec-2] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:53:00.347+05:30  INFO 24632 --- [http-nio-8080-exec-2] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:53:00.352+05:30  INFO 24632 --- [http-nio-8080-exec-7] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:53:00.352+05:30  INFO 24632 --- [http-nio-8080-exec-7] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:53:00.352+05:30  INFO 24632 --- [http-nio-8080-exec-6] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:53:00.352+05:30  INFO 24632 --- [http-nio-8080-exec-3] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:53:00.352+05:30  INFO 24632 --- [http-nio-8080-exec-6] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:53:00.352+05:30  INFO 24632 --- [http-nio-8080-exec-3] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:53:00.352+05:30  INFO 24632 --- [http-nio-8080-exec-1] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:53:00.352+05:30  INFO 24632 --- [http-nio-8080-exec-1] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:53:00.359+05:30  INFO 24632 --- [http-nio-8080-exec-8] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:53:00.361+05:30  INFO 24632 --- [http-nio-8080-exec-8] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:53:00.382+05:30  INFO 24632 --- [http-nio-8080-exec-9] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:53:00.383+05:30  INFO 24632 --- [http-nio-8080-exec-9] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:53:00.392+05:30  INFO 24632 --- [http-nio-8080-exec-4] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:53:00.392+05:30  INFO 24632 --- [http-nio-8080-exec-5] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:53:00.392+05:30  INFO 24632 --- [http-nio-8080-exec-5] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:53:00.392+05:30  INFO 24632 --- [http-nio-8080-exec-4] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:53:00.392+05:30  INFO 24632 --- [http-nio-8080-exec-10] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:53:00.393+05:30  INFO 24632 --- [http-nio-8080-exec-10] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:53:00.394+05:30  INFO 24632 --- [http-nio-8080-exec-7] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:53:00.395+05:30  INFO 24632 --- [http-nio-8080-exec-7] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:53:00.395+05:30  INFO 24632 --- [http-nio-8080-exec-2] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:53:00.395+05:30  INFO 24632 --- [http-nio-8080-exec-2] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:53:00.406+05:30  INFO 24632 --- [http-nio-8080-exec-1] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:53:00.406+05:30  INFO 24632 --- [http-nio-8080-exec-1] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:53:00.423+05:30  INFO 24632 --- [http-nio-8080-exec-6] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:53:00.423+05:30  INFO 24632 --- [http-nio-8080-exec-8] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:53:00.424+05:30  INFO 24632 --- [http-nio-8080-exec-8] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:53:00.424+05:30  INFO 24632 --- [http-nio-8080-exec-6] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:53:00.424+05:30  INFO 24632 --- [http-nio-8080-exec-5] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:53:00.424+05:30  INFO 24632 --- [http-nio-8080-exec-5] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:53:00.424+05:30  INFO 24632 --- [http-nio-8080-exec-3] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:53:00.424+05:30  INFO 24632 --- [http-nio-8080-exec-3] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:53:00.426+05:30  INFO 24632 --- [http-nio-8080-exec-9] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:53:00.426+05:30  INFO 24632 --- [http-nio-8080-exec-9] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:53:00.441+05:30  INFO 24632 --- [http-nio-8080-exec-1] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:53:00.442+05:30  INFO 24632 --- [http-nio-8080-exec-1] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:53:00.455+05:30  INFO 24632 --- [http-nio-8080-exec-10] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:53:00.455+05:30  INFO 24632 --- [http-nio-8080-exec-7] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:53:00.455+05:30  INFO 24632 --- [http-nio-8080-exec-10] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:53:00.455+05:30  INFO 24632 --- [http-nio-8080-exec-7] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:53:00.457+05:30  INFO 24632 --- [http-nio-8080-exec-2] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:53:00.458+05:30  INFO 24632 --- [http-nio-8080-exec-8] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:53:00.458+05:30  INFO 24632 --- [http-nio-8080-exec-8] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:53:00.458+05:30  INFO 24632 --- [http-nio-8080-exec-4] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:53:00.458+05:30  INFO 24632 --- [http-nio-8080-exec-4] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:53:00.458+05:30  INFO 24632 --- [http-nio-8080-exec-2] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:53:00.463+05:30  INFO 24632 --- [http-nio-8080-exec-1] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:53:00.465+05:30  INFO 24632 --- [http-nio-8080-exec-1] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:53:00.479+05:30  INFO 24632 --- [http-nio-8080-exec-3] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:53:00.480+05:30  INFO 24632 --- [http-nio-8080-exec-3] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:53:00.482+05:30  INFO 24632 --- [http-nio-8080-exec-9] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:53:00.482+05:30  INFO 24632 --- [http-nio-8080-exec-5] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:53:00.482+05:30  INFO 24632 --- [http-nio-8080-exec-6] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:53:00.484+05:30  INFO 24632 --- [http-nio-8080-exec-5] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:53:00.484+05:30  INFO 24632 --- [http-nio-8080-exec-6] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:53:00.482+05:30  INFO 24632 --- [http-nio-8080-exec-9] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:53:00.490+05:30  INFO 24632 --- [http-nio-8080-exec-1] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:53:00.492+05:30  INFO 24632 --- [http-nio-8080-exec-10] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:53:00.492+05:30  INFO 24632 --- [http-nio-8080-exec-1] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:53:00.492+05:30  INFO 24632 --- [http-nio-8080-exec-10] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:53:00.502+05:30  INFO 24632 --- [http-nio-8080-exec-4] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:53:00.502+05:30  INFO 24632 --- [http-nio-8080-exec-4] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:53:25.512+05:30  INFO 24632 --- [http-nio-8080-exec-7] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:53:25.513+05:30  INFO 24632 --- [http-nio-8080-exec-7] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:53:25.990+05:30  INFO 24632 --- [http-nio-8080-exec-8] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:53:25.990+05:30  INFO 24632 --- [http-nio-8080-exec-2] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:53:25.990+05:30  INFO 24632 --- [http-nio-8080-exec-8] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:53:25.990+05:30  INFO 24632 --- [http-nio-8080-exec-2] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:53:25.992+05:30  WARN 24632 --- [http-nio-8080-exec-8] o.s.web.servlet.PageNotFound             : No mapping for GET /productdetails/js/Razorpay.js
+2026-05-02T15:53:25.992+05:30  INFO 24632 --- [http-nio-8080-exec-3] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:53:25.992+05:30  INFO 24632 --- [http-nio-8080-exec-3] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:53:26.053+05:30  INFO 24632 --- [http-nio-8080-exec-6] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:53:26.055+05:30  INFO 24632 --- [http-nio-8080-exec-9] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:53:26.055+05:30  INFO 24632 --- [http-nio-8080-exec-9] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:53:26.055+05:30  INFO 24632 --- [http-nio-8080-exec-6] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:53:26.249+05:30  INFO 24632 --- [http-nio-8080-exec-1] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:53:26.249+05:30  INFO 24632 --- [http-nio-8080-exec-5] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:53:26.249+05:30  INFO 24632 --- [http-nio-8080-exec-1] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:53:26.249+05:30  INFO 24632 --- [http-nio-8080-exec-4] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:53:26.249+05:30  INFO 24632 --- [http-nio-8080-exec-5] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:53:26.250+05:30  INFO 24632 --- [http-nio-8080-exec-4] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:53:26.250+05:30  INFO 24632 --- [http-nio-8080-exec-10] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:53:26.250+05:30  INFO 24632 --- [http-nio-8080-exec-10] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:53:49.766+05:30  INFO 24632 --- [http-nio-8080-exec-7] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:53:49.767+05:30  INFO 24632 --- [http-nio-8080-exec-7] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:53:49.836+05:30  INFO 24632 --- [http-nio-8080-exec-2] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:53:49.836+05:30  INFO 24632 --- [http-nio-8080-exec-8] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:53:49.837+05:30  INFO 24632 --- [http-nio-8080-exec-8] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:53:49.837+05:30  INFO 24632 --- [http-nio-8080-exec-2] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:53:49.838+05:30  INFO 24632 --- [http-nio-8080-exec-3] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:53:49.838+05:30  INFO 24632 --- [http-nio-8080-exec-3] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:53:49.838+05:30  INFO 24632 --- [http-nio-8080-exec-4] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:53:49.838+05:30  INFO 24632 --- [http-nio-8080-exec-4] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:53:49.852+05:30  INFO 24632 --- [http-nio-8080-exec-10] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:53:49.852+05:30  INFO 24632 --- [http-nio-8080-exec-10] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:53:55.854+05:30  INFO 24632 --- [http-nio-8080-exec-9] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:53:55.854+05:30  INFO 24632 --- [http-nio-8080-exec-9] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:53:55.960+05:30  INFO 24632 --- [http-nio-8080-exec-5] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:53:55.961+05:30  INFO 24632 --- [http-nio-8080-exec-6] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:53:55.960+05:30  INFO 24632 --- [http-nio-8080-exec-1] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:53:55.961+05:30  INFO 24632 --- [http-nio-8080-exec-5] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:53:55.961+05:30  INFO 24632 --- [http-nio-8080-exec-6] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:53:55.961+05:30  INFO 24632 --- [http-nio-8080-exec-1] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:53:55.961+05:30  INFO 24632 --- [http-nio-8080-exec-7] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:53:55.961+05:30  INFO 24632 --- [http-nio-8080-exec-7] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:53:55.974+05:30  INFO 24632 --- [http-nio-8080-exec-8] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:53:55.974+05:30  INFO 24632 --- [http-nio-8080-exec-8] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:53:59.048+05:30  INFO 24632 --- [http-nio-8080-exec-3] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:53:59.049+05:30  INFO 24632 --- [http-nio-8080-exec-3] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:53:59.122+05:30  INFO 24632 --- [http-nio-8080-exec-2] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:53:59.122+05:30  INFO 24632 --- [http-nio-8080-exec-2] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:53:59.123+05:30  INFO 24632 --- [http-nio-8080-exec-4] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:53:59.123+05:30  INFO 24632 --- [http-nio-8080-exec-9] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:53:59.123+05:30  INFO 24632 --- [http-nio-8080-exec-5] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:53:59.123+05:30  INFO 24632 --- [http-nio-8080-exec-4] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:53:59.123+05:30  INFO 24632 --- [http-nio-8080-exec-10] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:53:59.123+05:30  INFO 24632 --- [http-nio-8080-exec-9] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:53:59.123+05:30  INFO 24632 --- [http-nio-8080-exec-5] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:53:59.123+05:30  INFO 24632 --- [http-nio-8080-exec-10] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:53:59.137+05:30  INFO 24632 --- [http-nio-8080-exec-6] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:53:59.138+05:30  INFO 24632 --- [http-nio-8080-exec-6] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:53:59.138+05:30  INFO 24632 --- [http-nio-8080-exec-7] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:53:59.138+05:30  INFO 24632 --- [http-nio-8080-exec-7] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:53:59.148+05:30  INFO 24632 --- [http-nio-8080-exec-1] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:53:59.148+05:30  INFO 24632 --- [http-nio-8080-exec-1] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:53:59.157+05:30  INFO 24632 --- [http-nio-8080-exec-8] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:53:59.157+05:30  INFO 24632 --- [http-nio-8080-exec-8] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:53:59.163+05:30  INFO 24632 --- [http-nio-8080-exec-3] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:53:59.164+05:30  INFO 24632 --- [http-nio-8080-exec-3] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:53:59.169+05:30  INFO 24632 --- [http-nio-8080-exec-10] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:53:59.169+05:30  INFO 24632 --- [http-nio-8080-exec-10] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:53:59.197+05:30  INFO 24632 --- [http-nio-8080-exec-2] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:53:59.197+05:30  INFO 24632 --- [http-nio-8080-exec-2] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:53:59.197+05:30  INFO 24632 --- [http-nio-8080-exec-4] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:53:59.198+05:30  INFO 24632 --- [http-nio-8080-exec-4] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:53:59.200+05:30  INFO 24632 --- [http-nio-8080-exec-9] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:53:59.200+05:30  INFO 24632 --- [http-nio-8080-exec-9] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:53:59.202+05:30  INFO 24632 --- [http-nio-8080-exec-7] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:53:59.202+05:30  INFO 24632 --- [http-nio-8080-exec-6] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:53:59.202+05:30  INFO 24632 --- [http-nio-8080-exec-7] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:53:59.202+05:30  INFO 24632 --- [http-nio-8080-exec-6] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:53:59.202+05:30  INFO 24632 --- [http-nio-8080-exec-5] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:53:59.202+05:30  INFO 24632 --- [http-nio-8080-exec-5] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:53:59.214+05:30  INFO 24632 --- [http-nio-8080-exec-8] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:53:59.214+05:30  INFO 24632 --- [http-nio-8080-exec-8] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:53:59.219+05:30  INFO 24632 --- [http-nio-8080-exec-3] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:53:59.219+05:30  INFO 24632 --- [http-nio-8080-exec-3] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:53:59.223+05:30  INFO 24632 --- [http-nio-8080-exec-1] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:53:59.228+05:30  INFO 24632 --- [http-nio-8080-exec-10] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:53:59.228+05:30  INFO 24632 --- [http-nio-8080-exec-1] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:53:59.229+05:30  INFO 24632 --- [http-nio-8080-exec-10] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:53:59.231+05:30  INFO 24632 --- [http-nio-8080-exec-2] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:53:59.231+05:30  INFO 24632 --- [http-nio-8080-exec-4] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:53:59.231+05:30  INFO 24632 --- [http-nio-8080-exec-2] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:53:59.231+05:30  INFO 24632 --- [http-nio-8080-exec-4] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:53:59.236+05:30  INFO 24632 --- [http-nio-8080-exec-7] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:53:59.236+05:30  INFO 24632 --- [http-nio-8080-exec-7] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:53:59.245+05:30  INFO 24632 --- [http-nio-8080-exec-6] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:53:59.246+05:30  INFO 24632 --- [http-nio-8080-exec-5] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:53:59.246+05:30  INFO 24632 --- [http-nio-8080-exec-5] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:53:59.248+05:30  INFO 24632 --- [http-nio-8080-exec-6] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:53:59.250+05:30  INFO 24632 --- [http-nio-8080-exec-8] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:53:59.250+05:30  INFO 24632 --- [http-nio-8080-exec-8] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:53:59.251+05:30  INFO 24632 --- [http-nio-8080-exec-9] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:53:59.251+05:30  INFO 24632 --- [http-nio-8080-exec-9] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:53:59.250+05:30  INFO 24632 --- [http-nio-8080-exec-4] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:53:59.252+05:30  INFO 24632 --- [http-nio-8080-exec-4] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:53:59.265+05:30  INFO 24632 --- [http-nio-8080-exec-3] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:53:59.265+05:30  INFO 24632 --- [http-nio-8080-exec-2] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:53:59.265+05:30  INFO 24632 --- [http-nio-8080-exec-1] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:53:59.267+05:30  INFO 24632 --- [http-nio-8080-exec-3] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:53:59.267+05:30  INFO 24632 --- [http-nio-8080-exec-2] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:53:59.267+05:30  INFO 24632 --- [http-nio-8080-exec-1] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:53:59.275+05:30  INFO 24632 --- [http-nio-8080-exec-10] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:53:59.275+05:30  INFO 24632 --- [http-nio-8080-exec-10] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:53:59.280+05:30  INFO 24632 --- [http-nio-8080-exec-6] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:53:59.281+05:30  INFO 24632 --- [http-nio-8080-exec-6] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:53:59.285+05:30  INFO 24632 --- [http-nio-8080-exec-5] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:53:59.287+05:30  INFO 24632 --- [http-nio-8080-exec-7] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:53:59.299+05:30  INFO 24632 --- [http-nio-8080-exec-7] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:53:59.299+05:30  INFO 24632 --- [http-nio-8080-exec-5] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:53:59.301+05:30  INFO 24632 --- [http-nio-8080-exec-4] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:53:59.301+05:30  INFO 24632 --- [http-nio-8080-exec-4] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:53:59.289+05:30  INFO 24632 --- [http-nio-8080-exec-8] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:53:59.291+05:30  INFO 24632 --- [http-nio-8080-exec-9] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:53:59.303+05:30  INFO 24632 --- [http-nio-8080-exec-9] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:53:59.303+05:30  INFO 24632 --- [http-nio-8080-exec-8] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:53:59.321+05:30  INFO 24632 --- [http-nio-8080-exec-4] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:53:59.322+05:30  INFO 24632 --- [http-nio-8080-exec-4] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:53:59.326+05:30  INFO 24632 --- [http-nio-8080-exec-1] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:53:59.326+05:30  INFO 24632 --- [http-nio-8080-exec-1] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:53:59.334+05:30  INFO 24632 --- [http-nio-8080-exec-3] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:53:59.334+05:30  INFO 24632 --- [http-nio-8080-exec-3] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:53:59.335+05:30  INFO 24632 --- [http-nio-8080-exec-10] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:53:59.336+05:30  INFO 24632 --- [http-nio-8080-exec-10] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:53:59.336+05:30  INFO 24632 --- [http-nio-8080-exec-6] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:53:59.345+05:30  INFO 24632 --- [http-nio-8080-exec-7] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:53:59.350+05:30  INFO 24632 --- [http-nio-8080-exec-8] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:53:59.337+05:30  INFO 24632 --- [http-nio-8080-exec-6] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:53:59.353+05:30  INFO 24632 --- [http-nio-8080-exec-8] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:53:59.353+05:30  INFO 24632 --- [http-nio-8080-exec-7] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:53:59.353+05:30  INFO 24632 --- [http-nio-8080-exec-2] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:53:59.353+05:30  INFO 24632 --- [http-nio-8080-exec-2] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:53:59.361+05:30  INFO 24632 --- [http-nio-8080-exec-5] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:53:59.363+05:30  INFO 24632 --- [http-nio-8080-exec-5] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:53:59.368+05:30  INFO 24632 --- [http-nio-8080-exec-4] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:53:59.368+05:30  INFO 24632 --- [http-nio-8080-exec-4] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:53:59.380+05:30  INFO 24632 --- [http-nio-8080-exec-6] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:53:59.380+05:30  INFO 24632 --- [http-nio-8080-exec-6] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:53:59.399+05:30  INFO 24632 --- [http-nio-8080-exec-9] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:53:59.400+05:30  INFO 24632 --- [http-nio-8080-exec-9] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:53:59.401+05:30  INFO 24632 --- [http-nio-8080-exec-1] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:53:59.402+05:30  INFO 24632 --- [http-nio-8080-exec-1] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:54:05.152+05:30  INFO 24632 --- [http-nio-8080-exec-10] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:54:05.152+05:30  INFO 24632 --- [http-nio-8080-exec-10] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:54:05.282+05:30  INFO 24632 --- [http-nio-8080-exec-3] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:54:05.282+05:30  INFO 24632 --- [http-nio-8080-exec-3] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:54:05.282+05:30  WARN 24632 --- [http-nio-8080-exec-3] o.s.web.servlet.PageNotFound             : No mapping for GET /showproducts/71/js/Razorpay.js
+2026-05-02T15:54:05.286+05:30  INFO 24632 --- [http-nio-8080-exec-2] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:54:05.286+05:30  INFO 24632 --- [http-nio-8080-exec-2] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:54:05.286+05:30  INFO 24632 --- [http-nio-8080-exec-5] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:54:05.286+05:30  INFO 24632 --- [http-nio-8080-exec-5] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:54:05.289+05:30  INFO 24632 --- [http-nio-8080-exec-8] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:54:05.289+05:30  INFO 24632 --- [http-nio-8080-exec-8] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:54:05.291+05:30  INFO 24632 --- [http-nio-8080-exec-7] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:54:05.291+05:30  INFO 24632 --- [http-nio-8080-exec-7] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:54:05.303+05:30  INFO 24632 --- [http-nio-8080-exec-4] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:54:05.303+05:30  INFO 24632 --- [http-nio-8080-exec-4] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:54:05.303+05:30  INFO 24632 --- [http-nio-8080-exec-6] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:54:05.303+05:30  INFO 24632 --- [http-nio-8080-exec-6] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:54:05.321+05:30  INFO 24632 --- [http-nio-8080-exec-9] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:54:05.321+05:30  INFO 24632 --- [http-nio-8080-exec-9] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:54:42.896+05:30  INFO 24632 --- [http-nio-8080-exec-1] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:54:42.897+05:30  INFO 24632 --- [http-nio-8080-exec-1] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:54:42.958+05:30 ERROR 24632 --- [http-nio-8080-exec-1] org.thymeleaf.TemplateEngine             : [THYMELEAF][http-nio-8080-exec-1] Exception processing template "showProducts": An error happened during template parsing (template: "class path resource [templates/showProducts.html]")
+
+org.thymeleaf.exceptions.TemplateInputException: An error happened during template parsing (template: "class path resource [templates/showProducts.html]")
+	at org.thymeleaf.templateparser.markup.AbstractMarkupTemplateParser.parse(AbstractMarkupTemplateParser.java:241) ~[thymeleaf-3.1.1.RELEASE.jar:3.1.1.RELEASE]
+	at org.thymeleaf.templateparser.markup.AbstractMarkupTemplateParser.parseStandalone(AbstractMarkupTemplateParser.java:100) ~[thymeleaf-3.1.1.RELEASE.jar:3.1.1.RELEASE]
+	at org.thymeleaf.engine.TemplateManager.parseAndProcess(TemplateManager.java:666) ~[thymeleaf-3.1.1.RELEASE.jar:3.1.1.RELEASE]
+	at org.thymeleaf.TemplateEngine.process(TemplateEngine.java:1103) ~[thymeleaf-3.1.1.RELEASE.jar:3.1.1.RELEASE]
+	at org.thymeleaf.TemplateEngine.process(TemplateEngine.java:1077) ~[thymeleaf-3.1.1.RELEASE.jar:3.1.1.RELEASE]
+	at org.thymeleaf.spring6.view.ThymeleafView.renderFragment(ThymeleafView.java:372) ~[thymeleaf-spring6-3.1.1.RELEASE.jar:3.1.1.RELEASE]
+	at org.thymeleaf.spring6.view.ThymeleafView.render(ThymeleafView.java:192) ~[thymeleaf-spring6-3.1.1.RELEASE.jar:3.1.1.RELEASE]
+	at org.springframework.web.servlet.DispatcherServlet.render(DispatcherServlet.java:1415) ~[spring-webmvc-6.0.9.jar:6.0.9]
+	at org.springframework.web.servlet.DispatcherServlet.processDispatchResult(DispatcherServlet.java:1159) ~[spring-webmvc-6.0.9.jar:6.0.9]
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1098) ~[spring-webmvc-6.0.9.jar:6.0.9]
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:974) ~[spring-webmvc-6.0.9.jar:6.0.9]
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1011) ~[spring-webmvc-6.0.9.jar:6.0.9]
+	at org.springframework.web.servlet.FrameworkServlet.doPost(FrameworkServlet.java:914) ~[spring-webmvc-6.0.9.jar:6.0.9]
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:590) ~[tomcat-embed-core-10.1.8.jar:6.0]
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:885) ~[spring-webmvc-6.0.9.jar:6.0.9]
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658) ~[tomcat-embed-core-10.1.8.jar:6.0]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:205) ~[tomcat-embed-core-10.1.8.jar:10.1.8]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149) ~[tomcat-embed-core-10.1.8.jar:10.1.8]
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51) ~[tomcat-embed-websocket-10.1.8.jar:10.1.8]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174) ~[tomcat-embed-core-10.1.8.jar:10.1.8]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149) ~[tomcat-embed-core-10.1.8.jar:10.1.8]
+	at com.example.Shopify.demo.Security.JwtAuthenticationFilter.doFilterInternal(JwtAuthenticationFilter.java:98) ~[classes/:na]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.0.9.jar:6.0.9]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174) ~[tomcat-embed-core-10.1.8.jar:10.1.8]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149) ~[tomcat-embed-core-10.1.8.jar:10.1.8]
+	at org.springframework.security.web.FilterChainProxy.lambda$doFilterInternal$3(FilterChainProxy.java:231) ~[spring-security-web-6.1.0.jar:6.1.0]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:365) ~[spring-security-web-6.1.0.jar:6.1.0]
+	at org.springframework.security.web.access.intercept.AuthorizationFilter.doFilter(AuthorizationFilter.java:100) ~[spring-security-web-6.1.0.jar:6.1.0]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.1.0.jar:6.1.0]
+	at org.springframework.security.web.access.ExceptionTranslationFilter.doFilter(ExceptionTranslationFilter.java:126) ~[spring-security-web-6.1.0.jar:6.1.0]
+	at org.springframework.security.web.access.ExceptionTranslationFilter.doFilter(ExceptionTranslationFilter.java:120) ~[spring-security-web-6.1.0.jar:6.1.0]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.1.0.jar:6.1.0]
+	at org.springframework.security.web.authentication.AnonymousAuthenticationFilter.doFilter(AnonymousAuthenticationFilter.java:100) ~[spring-security-web-6.1.0.jar:6.1.0]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.1.0.jar:6.1.0]
+	at org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter.doFilter(SecurityContextHolderAwareRequestFilter.java:179) ~[spring-security-web-6.1.0.jar:6.1.0]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.1.0.jar:6.1.0]
+	at org.springframework.security.web.savedrequest.RequestCacheAwareFilter.doFilter(RequestCacheAwareFilter.java:63) ~[spring-security-web-6.1.0.jar:6.1.0]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.1.0.jar:6.1.0]
+	at org.springframework.security.web.authentication.AbstractAuthenticationProcessingFilter.doFilter(AbstractAuthenticationProcessingFilter.java:227) ~[spring-security-web-6.1.0.jar:6.1.0]
+	at org.springframework.security.web.authentication.AbstractAuthenticationProcessingFilter.doFilter(AbstractAuthenticationProcessingFilter.java:221) ~[spring-security-web-6.1.0.jar:6.1.0]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.1.0.jar:6.1.0]
+	at org.springframework.security.web.authentication.logout.LogoutFilter.doFilter(LogoutFilter.java:107) ~[spring-security-web-6.1.0.jar:6.1.0]
+	at org.springframework.security.web.authentication.logout.LogoutFilter.doFilter(LogoutFilter.java:93) ~[spring-security-web-6.1.0.jar:6.1.0]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.1.0.jar:6.1.0]
+	at org.springframework.security.web.header.HeaderWriterFilter.doHeadersAfter(HeaderWriterFilter.java:90) ~[spring-security-web-6.1.0.jar:6.1.0]
+	at org.springframework.security.web.header.HeaderWriterFilter.doFilterInternal(HeaderWriterFilter.java:75) ~[spring-security-web-6.1.0.jar:6.1.0]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.0.9.jar:6.0.9]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.1.0.jar:6.1.0]
+	at org.springframework.security.web.context.SecurityContextHolderFilter.doFilter(SecurityContextHolderFilter.java:82) ~[spring-security-web-6.1.0.jar:6.1.0]
+	at org.springframework.security.web.context.SecurityContextHolderFilter.doFilter(SecurityContextHolderFilter.java:69) ~[spring-security-web-6.1.0.jar:6.1.0]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.1.0.jar:6.1.0]
+	at org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter.doFilterInternal(WebAsyncManagerIntegrationFilter.java:62) ~[spring-security-web-6.1.0.jar:6.1.0]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.0.9.jar:6.0.9]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.1.0.jar:6.1.0]
+	at org.springframework.security.web.session.DisableEncodeUrlFilter.doFilterInternal(DisableEncodeUrlFilter.java:42) ~[spring-security-web-6.1.0.jar:6.1.0]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.0.9.jar:6.0.9]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.1.0.jar:6.1.0]
+	at org.springframework.security.web.FilterChainProxy.doFilterInternal(FilterChainProxy.java:233) ~[spring-security-web-6.1.0.jar:6.1.0]
+	at org.springframework.security.web.FilterChainProxy.doFilter(FilterChainProxy.java:191) ~[spring-security-web-6.1.0.jar:6.1.0]
+	at org.springframework.web.filter.DelegatingFilterProxy.invokeDelegate(DelegatingFilterProxy.java:352) ~[spring-web-6.0.9.jar:6.0.9]
+	at org.springframework.web.filter.DelegatingFilterProxy.doFilter(DelegatingFilterProxy.java:268) ~[spring-web-6.0.9.jar:6.0.9]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174) ~[tomcat-embed-core-10.1.8.jar:10.1.8]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149) ~[tomcat-embed-core-10.1.8.jar:10.1.8]
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:201) ~[spring-web-6.0.9.jar:6.0.9]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.0.9.jar:6.0.9]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174) ~[tomcat-embed-core-10.1.8.jar:10.1.8]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149) ~[tomcat-embed-core-10.1.8.jar:10.1.8]
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:166) ~[tomcat-embed-core-10.1.8.jar:10.1.8]
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:90) ~[tomcat-embed-core-10.1.8.jar:10.1.8]
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:482) ~[tomcat-embed-core-10.1.8.jar:10.1.8]
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115) ~[tomcat-embed-core-10.1.8.jar:10.1.8]
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:93) ~[tomcat-embed-core-10.1.8.jar:10.1.8]
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:74) ~[tomcat-embed-core-10.1.8.jar:10.1.8]
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:341) ~[tomcat-embed-core-10.1.8.jar:10.1.8]
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:390) ~[tomcat-embed-core-10.1.8.jar:10.1.8]
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63) ~[tomcat-embed-core-10.1.8.jar:10.1.8]
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:894) ~[tomcat-embed-core-10.1.8.jar:10.1.8]
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1741) ~[tomcat-embed-core-10.1.8.jar:10.1.8]
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52) ~[tomcat-embed-core-10.1.8.jar:10.1.8]
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1191) ~[tomcat-embed-core-10.1.8.jar:10.1.8]
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:659) ~[tomcat-embed-core-10.1.8.jar:10.1.8]
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:61) ~[tomcat-embed-core-10.1.8.jar:10.1.8]
+	at java.base/java.lang.Thread.run(Thread.java:1589) ~[na:na]
+Caused by: org.attoparser.ParseException: Cannot execute GREATER THAN comparison: operands are "null" and "0" (template: "showProducts" - line 83, col 42)
+	at org.attoparser.MarkupParser.parseDocument(MarkupParser.java:393) ~[attoparser-2.0.6.RELEASE.jar:2.0.6.RELEASE]
+	at org.attoparser.MarkupParser.parse(MarkupParser.java:257) ~[attoparser-2.0.6.RELEASE.jar:2.0.6.RELEASE]
+	at org.thymeleaf.templateparser.markup.AbstractMarkupTemplateParser.parse(AbstractMarkupTemplateParser.java:230) ~[thymeleaf-3.1.1.RELEASE.jar:3.1.1.RELEASE]
+	... 82 common frames omitted
+Caused by: org.thymeleaf.exceptions.TemplateProcessingException: Cannot execute GREATER THAN comparison: operands are "null" and "0" (template: "showProducts" - line 83, col 42)
+	at org.thymeleaf.standard.expression.GreaterThanExpression.executeGreaterThan(GreaterThanExpression.java:82) ~[thymeleaf-3.1.1.RELEASE.jar:3.1.1.RELEASE]
+	at org.thymeleaf.standard.expression.ComplexExpression.executeComplex(ComplexExpression.java:101) ~[thymeleaf-3.1.1.RELEASE.jar:3.1.1.RELEASE]
+	at org.thymeleaf.standard.expression.Expression.execute(Expression.java:112) ~[thymeleaf-3.1.1.RELEASE.jar:3.1.1.RELEASE]
+	at org.thymeleaf.standard.expression.Expression.execute(Expression.java:138) ~[thymeleaf-3.1.1.RELEASE.jar:3.1.1.RELEASE]
+	at org.thymeleaf.standard.expression.Expression.execute(Expression.java:125) ~[thymeleaf-3.1.1.RELEASE.jar:3.1.1.RELEASE]
+	at org.thymeleaf.standard.processor.StandardIfTagProcessor.isVisible(StandardIfTagProcessor.java:59) ~[thymeleaf-3.1.1.RELEASE.jar:3.1.1.RELEASE]
+	at org.thymeleaf.standard.processor.AbstractStandardConditionalVisibilityTagProcessor.doProcess(AbstractStandardConditionalVisibilityTagProcessor.java:61) ~[thymeleaf-3.1.1.RELEASE.jar:3.1.1.RELEASE]
+	at org.thymeleaf.processor.element.AbstractAttributeTagProcessor.doProcess(AbstractAttributeTagProcessor.java:74) ~[thymeleaf-3.1.1.RELEASE.jar:3.1.1.RELEASE]
+	at org.thymeleaf.processor.element.AbstractElementTagProcessor.process(AbstractElementTagProcessor.java:95) ~[thymeleaf-3.1.1.RELEASE.jar:3.1.1.RELEASE]
+	at org.thymeleaf.util.ProcessorConfigurationUtils$ElementTagProcessorWrapper.process(ProcessorConfigurationUtils.java:633) ~[thymeleaf-3.1.1.RELEASE.jar:3.1.1.RELEASE]
+	at org.thymeleaf.engine.ProcessorTemplateHandler.handleOpenElement(ProcessorTemplateHandler.java:1314) ~[thymeleaf-3.1.1.RELEASE.jar:3.1.1.RELEASE]
+	at org.thymeleaf.engine.TemplateHandlerAdapterMarkupHandler.handleOpenElementEnd(TemplateHandlerAdapterMarkupHandler.java:304) ~[thymeleaf-3.1.1.RELEASE.jar:3.1.1.RELEASE]
+	at org.thymeleaf.templateparser.markup.InlinedOutputExpressionMarkupHandler$InlineMarkupAdapterPreProcessorHandler.handleOpenElementEnd(InlinedOutputExpressionMarkupHandler.java:278) ~[thymeleaf-3.1.1.RELEASE.jar:3.1.1.RELEASE]
+	at org.thymeleaf.standard.inline.OutputExpressionInlinePreProcessorHandler.handleOpenElementEnd(OutputExpressionInlinePreProcessorHandler.java:186) ~[thymeleaf-3.1.1.RELEASE.jar:3.1.1.RELEASE]
+	at org.thymeleaf.templateparser.markup.InlinedOutputExpressionMarkupHandler.handleOpenElementEnd(InlinedOutputExpressionMarkupHandler.java:124) ~[thymeleaf-3.1.1.RELEASE.jar:3.1.1.RELEASE]
+	at org.attoparser.HtmlElement.handleOpenElementEnd(HtmlElement.java:109) ~[attoparser-2.0.6.RELEASE.jar:2.0.6.RELEASE]
+	at org.attoparser.HtmlMarkupHandler.handleOpenElementEnd(HtmlMarkupHandler.java:297) ~[attoparser-2.0.6.RELEASE.jar:2.0.6.RELEASE]
+	at org.attoparser.MarkupEventProcessorHandler.handleOpenElementEnd(MarkupEventProcessorHandler.java:402) ~[attoparser-2.0.6.RELEASE.jar:2.0.6.RELEASE]
+	at org.attoparser.ParsingElementMarkupUtil.parseOpenElement(ParsingElementMarkupUtil.java:159) ~[attoparser-2.0.6.RELEASE.jar:2.0.6.RELEASE]
+	at org.attoparser.MarkupParser.parseBuffer(MarkupParser.java:710) ~[attoparser-2.0.6.RELEASE.jar:2.0.6.RELEASE]
+	at org.attoparser.MarkupParser.parseDocument(MarkupParser.java:301) ~[attoparser-2.0.6.RELEASE.jar:2.0.6.RELEASE]
+	... 84 common frames omitted
+
+2026-05-02T15:54:42.972+05:30 ERROR 24632 --- [http-nio-8080-exec-1] o.a.c.c.C.[.[.[/].[dispatcherServlet]    : Servlet.service() for servlet [dispatcherServlet] in context with path [] threw exception [Request processing failed: org.thymeleaf.exceptions.TemplateInputException: An error happened during template parsing (template: "class path resource [templates/showProducts.html]")] with root cause
+
+org.thymeleaf.exceptions.TemplateProcessingException: Cannot execute GREATER THAN comparison: operands are "null" and "0" (template: "showProducts" - line 83, col 42)
+	at org.thymeleaf.standard.expression.GreaterThanExpression.executeGreaterThan(GreaterThanExpression.java:82) ~[thymeleaf-3.1.1.RELEASE.jar:3.1.1.RELEASE]
+	at org.thymeleaf.standard.expression.ComplexExpression.executeComplex(ComplexExpression.java:101) ~[thymeleaf-3.1.1.RELEASE.jar:3.1.1.RELEASE]
+	at org.thymeleaf.standard.expression.Expression.execute(Expression.java:112) ~[thymeleaf-3.1.1.RELEASE.jar:3.1.1.RELEASE]
+	at org.thymeleaf.standard.expression.Expression.execute(Expression.java:138) ~[thymeleaf-3.1.1.RELEASE.jar:3.1.1.RELEASE]
+	at org.thymeleaf.standard.expression.Expression.execute(Expression.java:125) ~[thymeleaf-3.1.1.RELEASE.jar:3.1.1.RELEASE]
+	at org.thymeleaf.standard.processor.StandardIfTagProcessor.isVisible(StandardIfTagProcessor.java:59) ~[thymeleaf-3.1.1.RELEASE.jar:3.1.1.RELEASE]
+	at org.thymeleaf.standard.processor.AbstractStandardConditionalVisibilityTagProcessor.doProcess(AbstractStandardConditionalVisibilityTagProcessor.java:61) ~[thymeleaf-3.1.1.RELEASE.jar:3.1.1.RELEASE]
+	at org.thymeleaf.processor.element.AbstractAttributeTagProcessor.doProcess(AbstractAttributeTagProcessor.java:74) ~[thymeleaf-3.1.1.RELEASE.jar:3.1.1.RELEASE]
+	at org.thymeleaf.processor.element.AbstractElementTagProcessor.process(AbstractElementTagProcessor.java:95) ~[thymeleaf-3.1.1.RELEASE.jar:3.1.1.RELEASE]
+	at org.thymeleaf.util.ProcessorConfigurationUtils$ElementTagProcessorWrapper.process(ProcessorConfigurationUtils.java:633) ~[thymeleaf-3.1.1.RELEASE.jar:3.1.1.RELEASE]
+	at org.thymeleaf.engine.ProcessorTemplateHandler.handleOpenElement(ProcessorTemplateHandler.java:1314) ~[thymeleaf-3.1.1.RELEASE.jar:3.1.1.RELEASE]
+	at org.thymeleaf.engine.TemplateHandlerAdapterMarkupHandler.handleOpenElementEnd(TemplateHandlerAdapterMarkupHandler.java:304) ~[thymeleaf-3.1.1.RELEASE.jar:3.1.1.RELEASE]
+	at org.thymeleaf.templateparser.markup.InlinedOutputExpressionMarkupHandler$InlineMarkupAdapterPreProcessorHandler.handleOpenElementEnd(InlinedOutputExpressionMarkupHandler.java:278) ~[thymeleaf-3.1.1.RELEASE.jar:3.1.1.RELEASE]
+	at org.thymeleaf.standard.inline.OutputExpressionInlinePreProcessorHandler.handleOpenElementEnd(OutputExpressionInlinePreProcessorHandler.java:186) ~[thymeleaf-3.1.1.RELEASE.jar:3.1.1.RELEASE]
+	at org.thymeleaf.templateparser.markup.InlinedOutputExpressionMarkupHandler.handleOpenElementEnd(InlinedOutputExpressionMarkupHandler.java:124) ~[thymeleaf-3.1.1.RELEASE.jar:3.1.1.RELEASE]
+	at org.attoparser.HtmlElement.handleOpenElementEnd(HtmlElement.java:109) ~[attoparser-2.0.6.RELEASE.jar:2.0.6.RELEASE]
+	at org.attoparser.HtmlMarkupHandler.handleOpenElementEnd(HtmlMarkupHandler.java:297) ~[attoparser-2.0.6.RELEASE.jar:2.0.6.RELEASE]
+	at org.attoparser.MarkupEventProcessorHandler.handleOpenElementEnd(MarkupEventProcessorHandler.java:402) ~[attoparser-2.0.6.RELEASE.jar:2.0.6.RELEASE]
+	at org.attoparser.ParsingElementMarkupUtil.parseOpenElement(ParsingElementMarkupUtil.java:159) ~[attoparser-2.0.6.RELEASE.jar:2.0.6.RELEASE]
+	at org.attoparser.MarkupParser.parseBuffer(MarkupParser.java:710) ~[attoparser-2.0.6.RELEASE.jar:2.0.6.RELEASE]
+	at org.attoparser.MarkupParser.parseDocument(MarkupParser.java:301) ~[attoparser-2.0.6.RELEASE.jar:2.0.6.RELEASE]
+	at org.attoparser.MarkupParser.parse(MarkupParser.java:257) ~[attoparser-2.0.6.RELEASE.jar:2.0.6.RELEASE]
+	at org.thymeleaf.templateparser.markup.AbstractMarkupTemplateParser.parse(AbstractMarkupTemplateParser.java:230) ~[thymeleaf-3.1.1.RELEASE.jar:3.1.1.RELEASE]
+	at org.thymeleaf.templateparser.markup.AbstractMarkupTemplateParser.parseStandalone(AbstractMarkupTemplateParser.java:100) ~[thymeleaf-3.1.1.RELEASE.jar:3.1.1.RELEASE]
+	at org.thymeleaf.engine.TemplateManager.parseAndProcess(TemplateManager.java:666) ~[thymeleaf-3.1.1.RELEASE.jar:3.1.1.RELEASE]
+	at org.thymeleaf.TemplateEngine.process(TemplateEngine.java:1103) ~[thymeleaf-3.1.1.RELEASE.jar:3.1.1.RELEASE]
+	at org.thymeleaf.TemplateEngine.process(TemplateEngine.java:1077) ~[thymeleaf-3.1.1.RELEASE.jar:3.1.1.RELEASE]
+	at org.thymeleaf.spring6.view.ThymeleafView.renderFragment(ThymeleafView.java:372) ~[thymeleaf-spring6-3.1.1.RELEASE.jar:3.1.1.RELEASE]
+	at org.thymeleaf.spring6.view.ThymeleafView.render(ThymeleafView.java:192) ~[thymeleaf-spring6-3.1.1.RELEASE.jar:3.1.1.RELEASE]
+	at org.springframework.web.servlet.DispatcherServlet.render(DispatcherServlet.java:1415) ~[spring-webmvc-6.0.9.jar:6.0.9]
+	at org.springframework.web.servlet.DispatcherServlet.processDispatchResult(DispatcherServlet.java:1159) ~[spring-webmvc-6.0.9.jar:6.0.9]
+	at org.springframework.web.servlet.DispatcherServlet.doDispatch(DispatcherServlet.java:1098) ~[spring-webmvc-6.0.9.jar:6.0.9]
+	at org.springframework.web.servlet.DispatcherServlet.doService(DispatcherServlet.java:974) ~[spring-webmvc-6.0.9.jar:6.0.9]
+	at org.springframework.web.servlet.FrameworkServlet.processRequest(FrameworkServlet.java:1011) ~[spring-webmvc-6.0.9.jar:6.0.9]
+	at org.springframework.web.servlet.FrameworkServlet.doPost(FrameworkServlet.java:914) ~[spring-webmvc-6.0.9.jar:6.0.9]
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:590) ~[tomcat-embed-core-10.1.8.jar:6.0]
+	at org.springframework.web.servlet.FrameworkServlet.service(FrameworkServlet.java:885) ~[spring-webmvc-6.0.9.jar:6.0.9]
+	at jakarta.servlet.http.HttpServlet.service(HttpServlet.java:658) ~[tomcat-embed-core-10.1.8.jar:6.0]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:205) ~[tomcat-embed-core-10.1.8.jar:10.1.8]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149) ~[tomcat-embed-core-10.1.8.jar:10.1.8]
+	at org.apache.tomcat.websocket.server.WsFilter.doFilter(WsFilter.java:51) ~[tomcat-embed-websocket-10.1.8.jar:10.1.8]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174) ~[tomcat-embed-core-10.1.8.jar:10.1.8]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149) ~[tomcat-embed-core-10.1.8.jar:10.1.8]
+	at com.example.Shopify.demo.Security.JwtAuthenticationFilter.doFilterInternal(JwtAuthenticationFilter.java:98) ~[classes/:na]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.0.9.jar:6.0.9]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174) ~[tomcat-embed-core-10.1.8.jar:10.1.8]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149) ~[tomcat-embed-core-10.1.8.jar:10.1.8]
+	at org.springframework.security.web.FilterChainProxy.lambda$doFilterInternal$3(FilterChainProxy.java:231) ~[spring-security-web-6.1.0.jar:6.1.0]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:365) ~[spring-security-web-6.1.0.jar:6.1.0]
+	at org.springframework.security.web.access.intercept.AuthorizationFilter.doFilter(AuthorizationFilter.java:100) ~[spring-security-web-6.1.0.jar:6.1.0]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.1.0.jar:6.1.0]
+	at org.springframework.security.web.access.ExceptionTranslationFilter.doFilter(ExceptionTranslationFilter.java:126) ~[spring-security-web-6.1.0.jar:6.1.0]
+	at org.springframework.security.web.access.ExceptionTranslationFilter.doFilter(ExceptionTranslationFilter.java:120) ~[spring-security-web-6.1.0.jar:6.1.0]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.1.0.jar:6.1.0]
+	at org.springframework.security.web.authentication.AnonymousAuthenticationFilter.doFilter(AnonymousAuthenticationFilter.java:100) ~[spring-security-web-6.1.0.jar:6.1.0]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.1.0.jar:6.1.0]
+	at org.springframework.security.web.servletapi.SecurityContextHolderAwareRequestFilter.doFilter(SecurityContextHolderAwareRequestFilter.java:179) ~[spring-security-web-6.1.0.jar:6.1.0]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.1.0.jar:6.1.0]
+	at org.springframework.security.web.savedrequest.RequestCacheAwareFilter.doFilter(RequestCacheAwareFilter.java:63) ~[spring-security-web-6.1.0.jar:6.1.0]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.1.0.jar:6.1.0]
+	at org.springframework.security.web.authentication.AbstractAuthenticationProcessingFilter.doFilter(AbstractAuthenticationProcessingFilter.java:227) ~[spring-security-web-6.1.0.jar:6.1.0]
+	at org.springframework.security.web.authentication.AbstractAuthenticationProcessingFilter.doFilter(AbstractAuthenticationProcessingFilter.java:221) ~[spring-security-web-6.1.0.jar:6.1.0]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.1.0.jar:6.1.0]
+	at org.springframework.security.web.authentication.logout.LogoutFilter.doFilter(LogoutFilter.java:107) ~[spring-security-web-6.1.0.jar:6.1.0]
+	at org.springframework.security.web.authentication.logout.LogoutFilter.doFilter(LogoutFilter.java:93) ~[spring-security-web-6.1.0.jar:6.1.0]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.1.0.jar:6.1.0]
+	at org.springframework.security.web.header.HeaderWriterFilter.doHeadersAfter(HeaderWriterFilter.java:90) ~[spring-security-web-6.1.0.jar:6.1.0]
+	at org.springframework.security.web.header.HeaderWriterFilter.doFilterInternal(HeaderWriterFilter.java:75) ~[spring-security-web-6.1.0.jar:6.1.0]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.0.9.jar:6.0.9]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.1.0.jar:6.1.0]
+	at org.springframework.security.web.context.SecurityContextHolderFilter.doFilter(SecurityContextHolderFilter.java:82) ~[spring-security-web-6.1.0.jar:6.1.0]
+	at org.springframework.security.web.context.SecurityContextHolderFilter.doFilter(SecurityContextHolderFilter.java:69) ~[spring-security-web-6.1.0.jar:6.1.0]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.1.0.jar:6.1.0]
+	at org.springframework.security.web.context.request.async.WebAsyncManagerIntegrationFilter.doFilterInternal(WebAsyncManagerIntegrationFilter.java:62) ~[spring-security-web-6.1.0.jar:6.1.0]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.0.9.jar:6.0.9]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.1.0.jar:6.1.0]
+	at org.springframework.security.web.session.DisableEncodeUrlFilter.doFilterInternal(DisableEncodeUrlFilter.java:42) ~[spring-security-web-6.1.0.jar:6.1.0]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.0.9.jar:6.0.9]
+	at org.springframework.security.web.FilterChainProxy$VirtualFilterChain.doFilter(FilterChainProxy.java:374) ~[spring-security-web-6.1.0.jar:6.1.0]
+	at org.springframework.security.web.FilterChainProxy.doFilterInternal(FilterChainProxy.java:233) ~[spring-security-web-6.1.0.jar:6.1.0]
+	at org.springframework.security.web.FilterChainProxy.doFilter(FilterChainProxy.java:191) ~[spring-security-web-6.1.0.jar:6.1.0]
+	at org.springframework.web.filter.DelegatingFilterProxy.invokeDelegate(DelegatingFilterProxy.java:352) ~[spring-web-6.0.9.jar:6.0.9]
+	at org.springframework.web.filter.DelegatingFilterProxy.doFilter(DelegatingFilterProxy.java:268) ~[spring-web-6.0.9.jar:6.0.9]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174) ~[tomcat-embed-core-10.1.8.jar:10.1.8]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149) ~[tomcat-embed-core-10.1.8.jar:10.1.8]
+	at org.springframework.web.filter.CharacterEncodingFilter.doFilterInternal(CharacterEncodingFilter.java:201) ~[spring-web-6.0.9.jar:6.0.9]
+	at org.springframework.web.filter.OncePerRequestFilter.doFilter(OncePerRequestFilter.java:116) ~[spring-web-6.0.9.jar:6.0.9]
+	at org.apache.catalina.core.ApplicationFilterChain.internalDoFilter(ApplicationFilterChain.java:174) ~[tomcat-embed-core-10.1.8.jar:10.1.8]
+	at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:149) ~[tomcat-embed-core-10.1.8.jar:10.1.8]
+	at org.apache.catalina.core.StandardWrapperValve.invoke(StandardWrapperValve.java:166) ~[tomcat-embed-core-10.1.8.jar:10.1.8]
+	at org.apache.catalina.core.StandardContextValve.invoke(StandardContextValve.java:90) ~[tomcat-embed-core-10.1.8.jar:10.1.8]
+	at org.apache.catalina.authenticator.AuthenticatorBase.invoke(AuthenticatorBase.java:482) ~[tomcat-embed-core-10.1.8.jar:10.1.8]
+	at org.apache.catalina.core.StandardHostValve.invoke(StandardHostValve.java:115) ~[tomcat-embed-core-10.1.8.jar:10.1.8]
+	at org.apache.catalina.valves.ErrorReportValve.invoke(ErrorReportValve.java:93) ~[tomcat-embed-core-10.1.8.jar:10.1.8]
+	at org.apache.catalina.core.StandardEngineValve.invoke(StandardEngineValve.java:74) ~[tomcat-embed-core-10.1.8.jar:10.1.8]
+	at org.apache.catalina.connector.CoyoteAdapter.service(CoyoteAdapter.java:341) ~[tomcat-embed-core-10.1.8.jar:10.1.8]
+	at org.apache.coyote.http11.Http11Processor.service(Http11Processor.java:390) ~[tomcat-embed-core-10.1.8.jar:10.1.8]
+	at org.apache.coyote.AbstractProcessorLight.process(AbstractProcessorLight.java:63) ~[tomcat-embed-core-10.1.8.jar:10.1.8]
+	at org.apache.coyote.AbstractProtocol$ConnectionHandler.process(AbstractProtocol.java:894) ~[tomcat-embed-core-10.1.8.jar:10.1.8]
+	at org.apache.tomcat.util.net.NioEndpoint$SocketProcessor.doRun(NioEndpoint.java:1741) ~[tomcat-embed-core-10.1.8.jar:10.1.8]
+	at org.apache.tomcat.util.net.SocketProcessorBase.run(SocketProcessorBase.java:52) ~[tomcat-embed-core-10.1.8.jar:10.1.8]
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1191) ~[tomcat-embed-core-10.1.8.jar:10.1.8]
+	at org.apache.tomcat.util.threads.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:659) ~[tomcat-embed-core-10.1.8.jar:10.1.8]
+	at org.apache.tomcat.util.threads.TaskThread$WrappingRunnable.run(TaskThread.java:61) ~[tomcat-embed-core-10.1.8.jar:10.1.8]
+	at java.base/java.lang.Thread.run(Thread.java:1589) ~[na:na]
+
+2026-05-02T15:54:47.734+05:30  INFO 24632 --- [http-nio-8080-exec-10] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:54:47.734+05:30  INFO 24632 --- [http-nio-8080-exec-10] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:54:47.807+05:30  INFO 24632 --- [http-nio-8080-exec-5] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:54:47.807+05:30  INFO 24632 --- [http-nio-8080-exec-7] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:54:47.807+05:30  INFO 24632 --- [http-nio-8080-exec-8] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:54:47.807+05:30  INFO 24632 --- [http-nio-8080-exec-5] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:54:47.807+05:30  INFO 24632 --- [http-nio-8080-exec-7] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:54:47.807+05:30  INFO 24632 --- [http-nio-8080-exec-8] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:54:47.808+05:30  INFO 24632 --- [http-nio-8080-exec-3] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:54:47.808+05:30  INFO 24632 --- [http-nio-8080-exec-3] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:54:47.808+05:30  INFO 24632 --- [http-nio-8080-exec-2] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:54:47.808+05:30  INFO 24632 --- [http-nio-8080-exec-2] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:54:47.826+05:30  INFO 24632 --- [http-nio-8080-exec-6] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:54:47.826+05:30  INFO 24632 --- [http-nio-8080-exec-4] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:54:47.826+05:30  INFO 24632 --- [http-nio-8080-exec-6] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:54:47.826+05:30  INFO 24632 --- [http-nio-8080-exec-4] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:54:47.860+05:30  INFO 24632 --- [http-nio-8080-exec-9] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:54:47.861+05:30  INFO 24632 --- [http-nio-8080-exec-1] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:54:47.861+05:30  INFO 24632 --- [http-nio-8080-exec-1] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:54:47.861+05:30  INFO 24632 --- [http-nio-8080-exec-9] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:54:47.872+05:30  INFO 24632 --- [http-nio-8080-exec-5] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:54:47.872+05:30  INFO 24632 --- [http-nio-8080-exec-5] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:54:47.872+05:30  INFO 24632 --- [http-nio-8080-exec-10] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:54:47.873+05:30  INFO 24632 --- [http-nio-8080-exec-10] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:54:47.873+05:30  INFO 24632 --- [http-nio-8080-exec-3] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:54:47.873+05:30  INFO 24632 --- [http-nio-8080-exec-3] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:54:47.874+05:30  INFO 24632 --- [http-nio-8080-exec-2] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:54:47.874+05:30  INFO 24632 --- [http-nio-8080-exec-2] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:54:47.879+05:30  INFO 24632 --- [http-nio-8080-exec-7] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:54:47.879+05:30  INFO 24632 --- [http-nio-8080-exec-8] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:54:47.879+05:30  INFO 24632 --- [http-nio-8080-exec-7] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:54:47.879+05:30  INFO 24632 --- [http-nio-8080-exec-8] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:54:47.890+05:30  INFO 24632 --- [http-nio-8080-exec-4] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:54:47.891+05:30  INFO 24632 --- [http-nio-8080-exec-4] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:54:47.892+05:30  INFO 24632 --- [http-nio-8080-exec-6] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:54:47.892+05:30  INFO 24632 --- [http-nio-8080-exec-6] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:54:47.893+05:30  INFO 24632 --- [http-nio-8080-exec-1] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:54:47.893+05:30  INFO 24632 --- [http-nio-8080-exec-1] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:54:47.893+05:30  INFO 24632 --- [http-nio-8080-exec-9] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:54:47.895+05:30  INFO 24632 --- [http-nio-8080-exec-9] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:54:47.897+05:30  INFO 24632 --- [http-nio-8080-exec-2] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:54:47.897+05:30  INFO 24632 --- [http-nio-8080-exec-2] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:54:47.897+05:30  INFO 24632 --- [http-nio-8080-exec-10] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:54:47.897+05:30  INFO 24632 --- [http-nio-8080-exec-10] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:54:47.904+05:30  INFO 24632 --- [http-nio-8080-exec-5] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:54:47.905+05:30  INFO 24632 --- [http-nio-8080-exec-5] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:54:47.908+05:30  INFO 24632 --- [http-nio-8080-exec-8] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:54:47.908+05:30  INFO 24632 --- [http-nio-8080-exec-8] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:54:47.911+05:30  INFO 24632 --- [http-nio-8080-exec-7] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:54:47.911+05:30  INFO 24632 --- [http-nio-8080-exec-3] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:54:47.911+05:30  INFO 24632 --- [http-nio-8080-exec-3] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:54:47.912+05:30  INFO 24632 --- [http-nio-8080-exec-7] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:54:47.913+05:30  INFO 24632 --- [http-nio-8080-exec-4] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:54:47.914+05:30  INFO 24632 --- [http-nio-8080-exec-4] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:54:47.920+05:30  INFO 24632 --- [http-nio-8080-exec-6] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:54:47.920+05:30  INFO 24632 --- [http-nio-8080-exec-6] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:54:47.922+05:30  INFO 24632 --- [http-nio-8080-exec-1] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:54:47.922+05:30  INFO 24632 --- [http-nio-8080-exec-1] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:54:47.927+05:30  INFO 24632 --- [http-nio-8080-exec-9] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:54:47.927+05:30  INFO 24632 --- [http-nio-8080-exec-9] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:54:47.929+05:30  INFO 24632 --- [http-nio-8080-exec-2] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:54:47.929+05:30  INFO 24632 --- [http-nio-8080-exec-10] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:54:47.929+05:30  INFO 24632 --- [http-nio-8080-exec-2] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:54:47.929+05:30  INFO 24632 --- [http-nio-8080-exec-10] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:54:47.938+05:30  INFO 24632 --- [http-nio-8080-exec-5] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:54:47.938+05:30  INFO 24632 --- [http-nio-8080-exec-5] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:54:47.939+05:30  INFO 24632 --- [http-nio-8080-exec-9] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:54:47.939+05:30  INFO 24632 --- [http-nio-8080-exec-9] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:54:47.940+05:30  INFO 24632 --- [http-nio-8080-exec-7] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:54:47.940+05:30  INFO 24632 --- [http-nio-8080-exec-7] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:54:47.944+05:30  INFO 24632 --- [http-nio-8080-exec-4] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:54:47.944+05:30  INFO 24632 --- [http-nio-8080-exec-4] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:54:47.944+05:30  INFO 24632 --- [http-nio-8080-exec-3] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:54:47.945+05:30  INFO 24632 --- [http-nio-8080-exec-3] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:54:47.957+05:30  INFO 24632 --- [http-nio-8080-exec-1] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:54:47.957+05:30  INFO 24632 --- [http-nio-8080-exec-1] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:54:47.971+05:30  INFO 24632 --- [http-nio-8080-exec-6] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:54:47.973+05:30  INFO 24632 --- [http-nio-8080-exec-6] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:54:47.979+05:30  INFO 24632 --- [http-nio-8080-exec-2] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:54:47.979+05:30  INFO 24632 --- [http-nio-8080-exec-2] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:54:47.973+05:30  INFO 24632 --- [http-nio-8080-exec-10] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:54:47.973+05:30  INFO 24632 --- [http-nio-8080-exec-8] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:54:47.980+05:30  INFO 24632 --- [http-nio-8080-exec-8] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:54:47.980+05:30  INFO 24632 --- [http-nio-8080-exec-10] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:54:47.987+05:30  INFO 24632 --- [http-nio-8080-exec-9] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:54:47.987+05:30  INFO 24632 --- [http-nio-8080-exec-7] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:54:47.988+05:30  INFO 24632 --- [http-nio-8080-exec-7] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:54:47.987+05:30  INFO 24632 --- [http-nio-8080-exec-9] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:54:48.010+05:30  INFO 24632 --- [http-nio-8080-exec-3] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:54:48.010+05:30  INFO 24632 --- [http-nio-8080-exec-3] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:54:48.022+05:30  INFO 24632 --- [http-nio-8080-exec-5] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:54:48.022+05:30  INFO 24632 --- [http-nio-8080-exec-5] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:54:48.029+05:30  INFO 24632 --- [http-nio-8080-exec-4] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:54:48.029+05:30  INFO 24632 --- [http-nio-8080-exec-4] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:54:48.030+05:30  INFO 24632 --- [http-nio-8080-exec-8] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:54:48.030+05:30  INFO 24632 --- [http-nio-8080-exec-1] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:54:48.030+05:30  INFO 24632 --- [http-nio-8080-exec-8] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:54:48.030+05:30  INFO 24632 --- [http-nio-8080-exec-1] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:54:48.030+05:30  INFO 24632 --- [http-nio-8080-exec-2] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:54:48.030+05:30  INFO 24632 --- [http-nio-8080-exec-2] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:54:48.040+05:30  INFO 24632 --- [http-nio-8080-exec-9] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:54:48.040+05:30  INFO 24632 --- [http-nio-8080-exec-9] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:54:48.058+05:30  INFO 24632 --- [http-nio-8080-exec-6] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:54:48.058+05:30  INFO 24632 --- [http-nio-8080-exec-6] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:54:48.058+05:30  INFO 24632 --- [http-nio-8080-exec-10] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:54:48.059+05:30  INFO 24632 --- [http-nio-8080-exec-10] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:54:53.832+05:30  INFO 24632 --- [http-nio-8080-exec-7] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:54:53.832+05:30  INFO 24632 --- [http-nio-8080-exec-7] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:54:53.982+05:30  INFO 24632 --- [http-nio-8080-exec-3] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:54:53.982+05:30  INFO 24632 --- [http-nio-8080-exec-3] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:54:53.982+05:30  INFO 24632 --- [http-nio-8080-exec-8] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:54:53.982+05:30  INFO 24632 --- [http-nio-8080-exec-8] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:54:53.982+05:30  INFO 24632 --- [http-nio-8080-exec-1] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:54:53.982+05:30  INFO 24632 --- [http-nio-8080-exec-1] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:54:53.984+05:30  INFO 24632 --- [http-nio-8080-exec-5] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:54:53.984+05:30  INFO 24632 --- [http-nio-8080-exec-5] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:54:53.995+05:30  INFO 24632 --- [http-nio-8080-exec-2] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:54:53.995+05:30  INFO 24632 --- [http-nio-8080-exec-2] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:54:55.702+05:30  INFO 24632 --- [http-nio-8080-exec-9] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:54:55.702+05:30  INFO 24632 --- [http-nio-8080-exec-9] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:54:55.762+05:30  INFO 24632 --- [http-nio-8080-exec-7] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:54:55.764+05:30  INFO 24632 --- [http-nio-8080-exec-7] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:54:55.762+05:30  INFO 24632 --- [http-nio-8080-exec-4] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:54:55.764+05:30  INFO 24632 --- [http-nio-8080-exec-4] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:54:55.764+05:30  INFO 24632 --- [http-nio-8080-exec-6] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:54:55.764+05:30  INFO 24632 --- [http-nio-8080-exec-6] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:54:55.764+05:30  INFO 24632 --- [http-nio-8080-exec-10] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:54:55.764+05:30  INFO 24632 --- [http-nio-8080-exec-10] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:54:55.779+05:30  INFO 24632 --- [http-nio-8080-exec-1] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:54:55.779+05:30  INFO 24632 --- [http-nio-8080-exec-1] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:54:58.627+05:30  INFO 24632 --- [http-nio-8080-exec-8] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:54:58.627+05:30  INFO 24632 --- [http-nio-8080-exec-8] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:54:58.719+05:30  INFO 24632 --- [http-nio-8080-exec-5] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:54:58.719+05:30  INFO 24632 --- [http-nio-8080-exec-3] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:54:58.719+05:30  INFO 24632 --- [http-nio-8080-exec-2] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:54:58.720+05:30  INFO 24632 --- [http-nio-8080-exec-5] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:54:58.720+05:30  INFO 24632 --- [http-nio-8080-exec-2] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:54:58.720+05:30  INFO 24632 --- [http-nio-8080-exec-3] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:54:58.723+05:30  INFO 24632 --- [http-nio-8080-exec-9] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:54:58.723+05:30  INFO 24632 --- [http-nio-8080-exec-4] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:54:58.724+05:30  INFO 24632 --- [http-nio-8080-exec-9] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:54:58.724+05:30  INFO 24632 --- [http-nio-8080-exec-4] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:54:58.738+05:30  INFO 24632 --- [http-nio-8080-exec-6] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:54:58.738+05:30  INFO 24632 --- [http-nio-8080-exec-7] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:54:58.738+05:30  INFO 24632 --- [http-nio-8080-exec-6] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:54:58.738+05:30  INFO 24632 --- [http-nio-8080-exec-7] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:54:58.748+05:30  INFO 24632 --- [http-nio-8080-exec-10] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:54:58.748+05:30  INFO 24632 --- [http-nio-8080-exec-10] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:54:58.754+05:30  INFO 24632 --- [http-nio-8080-exec-1] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:54:58.754+05:30  INFO 24632 --- [http-nio-8080-exec-1] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:54:58.758+05:30  INFO 24632 --- [http-nio-8080-exec-8] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:54:58.758+05:30  INFO 24632 --- [http-nio-8080-exec-8] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:54:58.769+05:30  INFO 24632 --- [http-nio-8080-exec-3] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:54:58.769+05:30  INFO 24632 --- [http-nio-8080-exec-3] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:54:58.776+05:30  INFO 24632 --- [http-nio-8080-exec-5] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:54:58.776+05:30  INFO 24632 --- [http-nio-8080-exec-5] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:54:58.788+05:30  INFO 24632 --- [http-nio-8080-exec-2] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:54:58.788+05:30  INFO 24632 --- [http-nio-8080-exec-2] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:54:58.792+05:30  INFO 24632 --- [http-nio-8080-exec-4] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:54:58.792+05:30  INFO 24632 --- [http-nio-8080-exec-4] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:54:58.802+05:30  INFO 24632 --- [http-nio-8080-exec-9] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:54:58.802+05:30  INFO 24632 --- [http-nio-8080-exec-9] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:54:58.807+05:30  INFO 24632 --- [http-nio-8080-exec-6] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:54:58.807+05:30  INFO 24632 --- [http-nio-8080-exec-6] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:54:58.808+05:30  INFO 24632 --- [http-nio-8080-exec-7] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:54:58.808+05:30  INFO 24632 --- [http-nio-8080-exec-7] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:54:58.826+05:30  INFO 24632 --- [http-nio-8080-exec-10] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:54:58.827+05:30  INFO 24632 --- [http-nio-8080-exec-10] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:54:58.829+05:30  INFO 24632 --- [http-nio-8080-exec-1] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:54:58.829+05:30  INFO 24632 --- [http-nio-8080-exec-1] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:54:58.832+05:30  INFO 24632 --- [http-nio-8080-exec-3] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:54:58.832+05:30  INFO 24632 --- [http-nio-8080-exec-3] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:54:58.832+05:30  INFO 24632 --- [http-nio-8080-exec-8] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:54:58.832+05:30  INFO 24632 --- [http-nio-8080-exec-8] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:54:58.836+05:30  INFO 24632 --- [http-nio-8080-exec-10] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:54:58.836+05:30  INFO 24632 --- [http-nio-8080-exec-10] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:54:58.838+05:30  INFO 24632 --- [http-nio-8080-exec-4] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:54:58.838+05:30  INFO 24632 --- [http-nio-8080-exec-4] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:54:58.839+05:30  INFO 24632 --- [http-nio-8080-exec-5] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:54:58.839+05:30  INFO 24632 --- [http-nio-8080-exec-5] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:54:58.844+05:30  INFO 24632 --- [http-nio-8080-exec-9] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:54:58.844+05:30  INFO 24632 --- [http-nio-8080-exec-9] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:54:58.855+05:30  INFO 24632 --- [http-nio-8080-exec-7] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:54:58.855+05:30  INFO 24632 --- [http-nio-8080-exec-7] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:54:58.859+05:30  INFO 24632 --- [http-nio-8080-exec-8] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:54:58.860+05:30  INFO 24632 --- [http-nio-8080-exec-8] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:54:58.860+05:30  INFO 24632 --- [http-nio-8080-exec-3] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:54:58.859+05:30  INFO 24632 --- [http-nio-8080-exec-2] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:54:58.861+05:30  INFO 24632 --- [http-nio-8080-exec-3] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:54:58.860+05:30  INFO 24632 --- [http-nio-8080-exec-6] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:54:58.861+05:30  INFO 24632 --- [http-nio-8080-exec-2] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:54:58.861+05:30  INFO 24632 --- [http-nio-8080-exec-6] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:54:58.872+05:30  INFO 24632 --- [http-nio-8080-exec-4] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:54:58.875+05:30  INFO 24632 --- [http-nio-8080-exec-4] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:54:58.878+05:30  INFO 24632 --- [http-nio-8080-exec-1] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:54:58.878+05:30  INFO 24632 --- [http-nio-8080-exec-1] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:54:58.894+05:30  INFO 24632 --- [http-nio-8080-exec-10] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:54:58.894+05:30  INFO 24632 --- [http-nio-8080-exec-5] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:54:58.894+05:30  INFO 24632 --- [http-nio-8080-exec-5] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:54:58.895+05:30  INFO 24632 --- [http-nio-8080-exec-9] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:54:58.895+05:30  INFO 24632 --- [http-nio-8080-exec-9] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:54:58.894+05:30  INFO 24632 --- [http-nio-8080-exec-10] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:54:58.898+05:30  INFO 24632 --- [http-nio-8080-exec-8] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:54:58.898+05:30  INFO 24632 --- [http-nio-8080-exec-8] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:54:58.902+05:30  INFO 24632 --- [http-nio-8080-exec-7] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:54:58.902+05:30  INFO 24632 --- [http-nio-8080-exec-7] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:54:58.903+05:30  INFO 24632 --- [http-nio-8080-exec-2] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:54:58.904+05:30  INFO 24632 --- [http-nio-8080-exec-2] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:54:58.922+05:30  INFO 24632 --- [http-nio-8080-exec-6] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:54:58.923+05:30  INFO 24632 --- [http-nio-8080-exec-6] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:54:58.928+05:30  INFO 24632 --- [http-nio-8080-exec-4] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:54:58.928+05:30  INFO 24632 --- [http-nio-8080-exec-4] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:54:58.929+05:30  INFO 24632 --- [http-nio-8080-exec-3] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:54:58.929+05:30  INFO 24632 --- [http-nio-8080-exec-3] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:54:58.941+05:30  INFO 24632 --- [http-nio-8080-exec-10] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:54:58.941+05:30  INFO 24632 --- [http-nio-8080-exec-10] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:54:58.969+05:30  INFO 24632 --- [http-nio-8080-exec-7] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:54:58.969+05:30  INFO 24632 --- [http-nio-8080-exec-7] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:54:58.973+05:30  INFO 24632 --- [http-nio-8080-exec-3] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:54:58.973+05:30  INFO 24632 --- [http-nio-8080-exec-3] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:54:58.976+05:30  INFO 24632 --- [http-nio-8080-exec-2] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:54:58.976+05:30  INFO 24632 --- [http-nio-8080-exec-8] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:54:58.976+05:30  INFO 24632 --- [http-nio-8080-exec-2] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:54:58.976+05:30  INFO 24632 --- [http-nio-8080-exec-8] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:54:58.974+05:30  INFO 24632 --- [http-nio-8080-exec-5] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:54:59.023+05:30  INFO 24632 --- [http-nio-8080-exec-5] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:54:59.005+05:30  INFO 24632 --- [http-nio-8080-exec-4] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:54:59.024+05:30  INFO 24632 --- [http-nio-8080-exec-4] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:54:59.009+05:30  INFO 24632 --- [http-nio-8080-exec-1] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:54:59.025+05:30  INFO 24632 --- [http-nio-8080-exec-1] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:54:59.009+05:30  INFO 24632 --- [http-nio-8080-exec-6] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:54:59.027+05:30  INFO 24632 --- [http-nio-8080-exec-6] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:54:59.009+05:30  INFO 24632 --- [http-nio-8080-exec-9] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:54:59.029+05:30  INFO 24632 --- [http-nio-8080-exec-9] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 
+2026-05-02T15:54:59.031+05:30  INFO 24632 --- [http-nio-8080-exec-3] o.s.web.filter.OncePerRequestFilter      :  Header :  null
+2026-05-02T15:54:59.031+05:30  INFO 24632 --- [http-nio-8080-exec-3] o.s.web.filter.OncePerRequestFilter      : Invalid Header Value !! 

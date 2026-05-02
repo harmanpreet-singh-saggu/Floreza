@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title></title>
+        <template th:replace="~{Admin/adminHeader :: adminheader}"></template>
+    </head>
+    <body>
+        <div th:replace="~{Admin/adminSidebar :: sidebar}"></div>
+
+        <div class="content" style="margin-bottom: 47px">
+
+            <div class="container">
+                <div class="row">
+                    <div class="row" style="padding-left:124px">
+                        <div class="col-sm-12">
+                            <h1 class="text-center p-3" style="font-weight: bold">Product Varients</h1>
+                        </div>
+                    </div>
+                    <hr>
+                    <div class="col-sm-12">
+                        <table class="table table-striped table-bordered text-center mt-3">
+                            <thead>
+                                <tr>
+                                    <th>Sr.No</th>
+                                    <th>Brand</th>
+                                    <th>Color</th>
+                                    <th>Size</th>
+                                    <th>Price</th>
+                                    <th>Photo</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr th:each="singlevarient,iterator:${productvarients}" align="center">  
+
+                                    <td th:text="${iterator.index +1}"></td>
+
+                                    <td th:text="${singlevarient.productID.brandID.brand}"></td>
+
+                                    <td th:text="${singlevarient.colorID.Color}"></td>
+
+                                    <td th:text="${singlevarient.sizeID.Size}"></td>
+
+                                    <td th:text="${singlevarient.price}"></td>
+
+                                    <td><img th:src="@{'/uploads/'+ ${singlevarient.photo}}" 
+                                             class="card img-fluid" style="width:100px" height="100px" alt=""/></td>
+
+                                    <td>
+                                        <div class="row">
+                                            <div class="col-sm-12" >
+                                                <form th:action="@{${'/admin/deleteproductvarient/'+ singlevarient.productVarientID}}" method="post">
+                                                    <button type="submit" class="btn btn-outline-dark text-right m-1" target="_blank"><i class="fa fa-trash" aria-hidden="true"></i></button>
+                                                </form>
+
+                                                <form th:action="@{${'/admin/editproductvarient/'+ singlevarient.productVarientID}}" method="post">
+                                                    <button type="submit" class="btn btn-outline-dark text-right m-1" target="_blank"><i class="fa fa-pencil" aria-hidden="true"></i></button>
+                                                </form>
+
+                                                <form th:action="@{${'/admin/addproductvarientphoto/'+ singlevarient.productID+'/' +singlevarient.productVarientID}}" method="get">
+                                                    <button type="submit" class="btn btn-outline-dark text-right m-1" target="_blank"><i class="fa fa-plus" aria-hidden="true"></i></button>
+                                                </form>
+                                            </div>
+                                        </div>
+
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </body>
+</html>

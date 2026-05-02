@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <title></title>
+        <template th:replace="~{publicHeader :: header}"></template>
+
+        <style>
+
+            .leftsection{
+                padding:90px 40px 0px 40px;
+                background-color: #C58B59;
+            }
+
+            .category{
+                background-color:black;
+                border-radius: 20px;
+            }
+
+            .categoryname{
+                color:white;
+            }
+
+            .logo1{
+                width: 70px;
+                height: 70px;
+            }
+
+            .checked {
+                color: orange;
+            }
+
+
+        </style>
+    </head>
+    <body onload="add()">
+
+        <div th:replace="~{publicNavbar :: navbar}"></div>
+
+        <section style="margin-top:128px;margin-bottom: 125px">
+            <div class="container">
+                <div class="row">
+                    <div class="col-sm-12 col-md-12 col-lg-3" >
+                        <th:block th:replace="~{User/userSidebar :: usersidebar}">
+
+                        </th:block>
+                    </div>
+                    <div class="col-sm-12 col-md-12 col-lg-9" style="padding:30px;box-shadow: rgba(60, 64, 67, 0.3) 0px 1px 2px 0px, rgba(60, 64, 67, 0.15) 0px 2px 6px 2px">
+                        <div class="row">
+                            <div class="col-sm-3">
+
+                            </div>
+                            <div class="col-sm-6">
+                                <form novalidate th:action="@{/user/userchangeprofile}" method="post" th:object="${userinfo}" class="mt-4 mb-3">
+                                    
+                                    <h2 class="text-center mb-5" style="font-weight: bold">My Profile</h2>
+                                    <div id="messagebox" th:if="${messagecontent}" th:classappend="${messagetype}" class="alert" role="alert">
+                                        <p th:text ="${messagecontent}"></p>
+
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-sm-6">
+                                            <div class="mb-3">
+                                                <label for="fname" class="form-label" style="font-weight: bold">First Name</label>
+                                                <input type="text" class="form-control" name="fname" id="fname" placeholder="First Name" th:field="*{firstname}">
+                                            </div>
+                                        </div>
+                                        <div class="col-sm-6">
+                                            <div class="mb-3">
+                                                <label for="lname" class="form-label" style="font-weight: bold">Last Name</label>
+                                                <input type="text" class="form-control" name="lname" id="lname" placeholder="Last Name" th:field="*{lastname}">
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="email" class="form-label" style="font-weight: bold">Email</label>
+                                        <input type="email" class="form-control" name="email" id="email" placeholder="Email" th:field="*{email}">
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="phone" class="form-label" style="font-weight: bold">Contact Number</label>
+                                        <input type="number" class="form-control" name="phone" id="phone" placeholder="Contact Number" th:field="*{mobile}">
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <button type="button" class="btn btn-dark" onclick="remove()">Edit Profile</button>
+                                        <button type="submit" class="btn btn-dark" id="savebutton" style="visibility: hidden">Save Changes</button>
+                                    </div>
+                                </form>
+                            </div>
+                            <div class="col-sm-3">
+
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div th:replace="~{publicFooter :: footer}"></div>
+    </body>
+</html>

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <title></title>
+        <template th:replace="~{Admin/adminHeader :: adminheader}"></template>
+    </head>
+    <body>
+        <div th:replace="~{Admin/adminSidebar :: sidebar}"></div>
+
+        <div class="container-fluid">
+            <div class="row" style="padding-left:124px">
+                <div class="col-sm-12">
+                    <h1 class="text-center p-3" style="font-weight: bold">Add / Edit Pincode</h1>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-5">
+
+                </div>
+                <div class="col-sm-4" style="margin-top: 80px">
+                    <form novalidate th:action="@{/admin/addpincode}" method="post" th:object="${PINCODE}" class="mt-3 mb-2">
+
+                        <div id="box" th:if="${messagecontent}" th:classappend="${messagetype}" class="alert" role="alert">
+                            <p th:text ="${messagecontent}"></p>
+
+                        </div>
+                        
+                        <div class="mb-3">
+                            <input type="hidden" class="form-control"  name="pincodeID" id="pincodeID" th:field="*{pincodeID}">
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="pincode" class="form-label" style="font-weight: bold">Pincode</label>
+                            <input type="text" class="form-control" th:classappend="${#fields.hasErrors('pincode') ? 'is-invalid' : ''}" name="pincode" id="pincode" placeholder="Pincode" required th:field="*{pincode}">
+                            <div class="invalid-feedback" th:each="e:${#fields.errors('pincode')}"th:text="${e}">
+
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="charges" class="form-label" style="font-weight: bold">Charges</label>
+                            <input type="text" class="form-control" th:classappend="${#fields.hasErrors('charges') ? 'is-invalid' : ''}" name="charges" id="charges" placeholder="Charges" required th:field="*{charges}">
+                            <div class="invalid-feedback" th:each="e:${#fields.errors('charges')}"th:text="${e}">
+
+                            </div>
+                        </div>
+
+                        <div class="mb-3 d-grid">
+                            <button type="submit" class="btn btn-dark">Add Pincode</button>
+                        </div>
+                    </form>
+                </div>
+                <div class="col-sm-3">
+
+                </div>
+            </div>
+        </div>
+    </body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title></title>
+        <template th:replace="~{Admin/adminHeader :: adminheader}"></template>
+
+    </head>
+    <body>
+
+        <div th:replace="~{Admin/adminSidebar :: sidebar}"></div>
+
+
+        <div class="content" style="margin-bottom: 47px">
+
+            <div class="container-fluid mt-3">
+                <div class="row" style="padding-left:124px">
+                    <div class="col-sm-12">
+                        <h1 class="text-center p-3" style="font-weight: bold">Colors</h1>
+                    </div>
+                </div>
+                <hr>
+                <div class="row">
+                    <div class="col-sm-12" align="right">
+                        <a th:href="@{/admin/addcolor}" class="btn btn-dark">Add Color <i class="fa fa-plus" aria-hidden="true"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="container">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <table class="table table-striped table-bordered text-center mt-3">
+                            <thead>
+                                <tr>
+                                    <th>Sr.No</th>
+                                    <th>Name</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr th:each="singlecolor,iterator:${colors}">  
+
+                                    <td th:text="${iterator.index +1}"></td>
+
+                                    <td th:text="${singlecolor.color}"></td>
+
+                                    <td>
+                                        <div class="row">
+                                            <div class="col-sm-12">
+                                                <form th:action="@{${'/admin/deletecolor/'+ singlecolor.colorID}}" method="post">
+                                                    <button type="submit" class="btn btn-outline-dark text-right m-1" target="_blank"><i class="fa fa-trash" aria-hidden="true"></i></button>
+                                                </form>
+
+                                                <form th:action="@{${'/admin/editcolor/'+ singlecolor.colorID}}" method="post">
+                                                    <button type="submit" class="btn btn-outline-dark text-right m-1" target="_blank"><i class="fa fa-pencil" aria-hidden="true"></i></button>
+                                                </form>
+                                            </div>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+
+        </div>
+
+
+    </body>
+</html>

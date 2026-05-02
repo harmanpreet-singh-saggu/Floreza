@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <title>Public Footer</title>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    </head>
+    <body>
+        <footer th:fragment="footer">
+            <!--Footer-->
+            <div class="container-fluid footer">
+                <div class="row">
+                    <div class="col-sm-3 col-md-6 col-lg-3 mt-5" align="center" style="margin-bottom: 20px">
+                        <a href="#">
+                            <img th:src="@{'/uploads/'+ ${configurations.logo}}" alt="logo" width="150" height="40">
+                        </a>
+                        <p style="padding-top:15px">EMPOWER BEAUTY , EMPOWER STORE</p>
+                        <h6 style="padding-top:25px"><i class="fa fa-phone" aria-hidden="true"></i> +91 <label th:text="${configurations.mobileNo}"></label></h6>
+                        <h6><i class="fa fa-envelope" aria-hidden="true"></i> <label th:text="${configurations.email}"></label></h6>
+                    </div>
+                    <div class="col-sm-3 col-md-6 col-lg-3 mt-5" align="center" style="margin-bottom: 20px">
+                        <h2 style="color:black;font-weight: bold">Help & Information</h2>
+                        <div align='center'>
+                            <ul style="padding-top:19px">
+                                <li style="padding: 8px"><a href="/">Home</a></li>
+                                <li style="padding: 8px"><a href="/contactus">Contact Us</a></li>
+                                <li style="padding: 8px"><a href="/faqs">FAQS</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-sm-3 col-md-6 col-lg-3 mt-5" align="center" style="margin-bottom: 20px">
+                        <h2 style="color:black;font-weight: bold">Useful Links</h2>
+                        <div align='center'>
+                            <ul style="padding-top:19px">
+                                <li style="padding: 8px"><a href="/">Place Return / Exchange Request</a></li>
+                                <li style="padding: 8px"><a href="/">Return / Exchange Policy</a></li>
+                                <li style="padding: 8px"><a href="/">Track Your Order</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-sm-3 col-md-6 col-lg-3 mt-5" align="center" style="margin-bottom: 20px">
+                        <h2 style="color:black;font-weight: bold">Customer Care</h2>
+                        <div align='left'>
+                            <ul style="padding-top:19px">
+                                <li style="padding: 8px">Timings: 10 AM - 6:00 PM (Mon - Sat)</li>
+                                <li style="padding: 8px">Call: +91 <label th:text="${configurations.mobileNo}"></label></li>
+                                <li style="padding: 8px">E-mail: <label th:text="${configurations.email}"></label></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-sm-12">
+                        <hr style="border-top: 1px solid white">
+                    </div>
+                </div>
+
+                <div class="row" style="margin-top:25px">
+                    <div class="col-sm-4">
+
+                    </div>
+                    <div class="col-sm-4" align="center">
+                        <i class="fa fa-facebook-square fa-lg" aria-hidden="true"></i>
+                        <i class="fa fa-instagram fa-lg" aria-hidden="true"></i>
+                        <i class="fa fa-twitter-square fa-lg" aria-hidden="true"></i>
+                        <i class="fa fa-google fa-lg" aria-hidden="true"></i>
+                    </div>
+                    <div class="col-sm-4">
+
+                    </div>
+                </div>
+
+                <div class="row" style="margin-top:25px;padding-bottom: 25px">
+                    <div class="col-sm-2">
+
+                    </div>
+                    <div class="col-sm-8" align="center">
+                        <h6> &copy; 2023 <label th:text="${configurations.companyName}"></label> | All Rights Reserved. </h6>
+                    </div>
+                    <div class="col-sm-2">
+
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </body>
+</html>

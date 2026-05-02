@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <title></title>
+        <template th:replace="~{Admin/adminHeader :: adminheader}"></template>
+    </head>
+    <body>
+        <div th:replace="~{Admin/adminSidebar :: sidebar}"></div>
+
+        <div class="container-fluid">
+            <div class="row" style="padding-left:124px">
+                <div class="col-sm-12">
+                    <h1 class="text-center p-3" style="font-weight: bold">Add / Edit Product</h1>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-4">
+
+                </div>
+                <div class="col-sm-6">
+                    <form novalidate th:action="@{/admin/addproduct}" method="post" th:object="${product}" enctype="multipart/form-data" class="mt-4 mb-3">
+
+                        <div id="box" th:if="${messagecontent}" th:classappend="${messagetype}" class="alert" role="alert">
+                            <p th:text ="${messagecontent}"></p>
+
+                        </div>
+
+                        <div class="mb-3">
+                            <input type="hidden" class="form-control"  name="productID" id="productID" placeholder="Product Name" th:field="*{productID}">
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label" style="font-weight: bold">Select Brand</label>
+                            <select class="form-select" th:field="*{brandID}">
+                                <option th:each="brand : ${brands}" th:value="${brand.brandID}" th:text="${brand.brand}"></option>
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="Details" class="form-label" style="font-weight: bold">Product Details</label>
+                            <textarea rows="3" type="text" class="form-control" th:classappend="${#fields.hasErrors('Details') ? 'is-invalid' : ''}" name="Details" id="Details" placeholder="Product Details" required th:field="*{Details}"></textarea>
+                            <div class="invalid-feedback" th:each="e:${#fields.errors('Details')}"th:text="${e}">
+
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-sm-6">
+                                <div class="mb-3">
+                                    <label for="Price" class="form-label" style="font-weight: bold">Product Price</label>
+                                    <input type="number" class="form-control" th:classappend="${#fields.hasErrors('Price') ? 'is-invalid' : ''}" name="Price" id="Price" placeholder="Product Price" required th:field="*{Price}">
+                                    <div class="invalid-feedback" th:each="e:${#fields.errors('Price')}"th:text="${e}">
+
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="mb-3">
+                                    <label for="OfferPrice" class="form-label" style="font-weight: bold">Product OfferPrice</label>
+                                    <input type="number" class="form-control" th:classappend="${#fields.hasErrors('OfferPrice') ? 'is-invalid' : ''}" name="OfferPrice" id="OfferPrice" placeholder="Product OfferPrice" required th:field="*{OfferPrice}">
+                                    <div class="invalid-feedback" th:each="e:${#fields.errors('OfferPrice')}"th:text="${e}">
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+
+
+
+
+                        <div class="mb-3">
+                            <label for="discount" class="form-label" style="font-weight: bold">Product Discount</label>
+                            <input type="number" class="form-control" th:classappend="${#fields.hasErrors('discount') ? 'is-invalid' : ''}" name="discount" id="discount" placeholder="Product Discount" required th:field="*{discount}">
+                            <div class="invalid-feedback" th:each="e:${#fields.errors('discount')}"th:text="${e}">
+
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="dips" style="font-weight: bold">Select Categories</label>
+                            <select class="form-select" th:field="*{categoryID}" id="categoryID" th:utext="${categories}" multiple>
+
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="photo" class="form-label" style="font-weight: bold">Product Photo</label>
+                            <input type="file" name="file" class="form-control" id="file">
+                        </div>
+
+                        <div class="mb-3 d-grid">
+                            <button type="submit" class="btn btn-dark">Add Product</button>
+                        </div>
+                    </form>
+                </div>
+                <div class="col-sm-2">
+
+                </div>
+            </div>
+        </div>
+    </body>
+</html>

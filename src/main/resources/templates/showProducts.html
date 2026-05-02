@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title></title>
+        <template th:replace="~{publicHeader :: header}"></template>
+
+        <style>
+            .vl {
+                border-left: 1px solid darkgray;
+            }
+            .form-check-input:checked{
+                background-color:black;
+            }
+            .checked {
+                color: orange;
+            }
+
+            .productimage{
+                width: 285px;
+                height: 390px;
+            }
+        </style>
+    </head>
+    <body>
+        <div th:replace="~{publicNavbar :: navbar}"></div>
+
+        <section style="margin-bottom: 85px">
+            <div class="container" style="margin-top: 80px">
+                <div class="row mt-3 mb-3">
+                    <div class="col-sm-12" align="center">
+                        <h1 style="color:black;font-size: 2.5rem;font-weight: bold">Products</h1>
+                    </div>
+                </div>
+            </div>
+            <div class="container-fluid">
+                <div class="row">
+                    <div class="col-lg-2 col-md-12">
+                        <h4 style="font-weight: bold">FILTERS <i class="fa fa-filter" aria-hidden="true"></i></h4>
+                        <hr>
+                        <form style="padding: 20px" th:action="@{/doFilter}" th:object="${FILTER}" method="post">
+
+                            <div class="mb-3">
+                                <input type="hidden" class="form-control"  name="categoryID" id="categoryID" th:value="${categoryID}">
+                            </div>
+
+                            <div>
+                                <h6 style="font-weight: bold">BRANDS</h6>
+                                <div class="form-check" th:each="singlebrand:${brands}">
+                                    <input class="form-check-input" type="checkbox" name="brand" th:value="${singlebrand.brandID}" id="brandID" th:field="*{brandID}">
+                                    <label class="form-check-label" for="brandID" th:text="${singlebrand.brand}">
+
+                                    </label>
+                                </div>
+                                <hr>
+                            </div>
+                            <div>
+                                <h6 style="font-weight: bold">COLORS</h6>
+                                <div class="form-check" th:each="singlecolor:${colors}">
+                                    <input class="form-check-input" type="checkbox" name="color" th:value="${singlecolor.colorID}" id="colorID" th:field="*{colorID}">
+                                    <span class="m-1 mt-2 mb-2" th:style="'background-color:' + @{${singlecolor.color}}+ ';padding: 1px 12px;border-radius: 50%'" style="color: "></span>
+                                    <label class="form-check-label" for="colorID" th:text="${singlecolor.color}">
+
+                                    </label>
+                                </div>
+                                <hr>
+                            </div>
+                            <div>
+                                <h6 style="font-weight: bold">SIZES</h6>
+                                <div class="form-check" th:each="singlesize:${sizes}">
+                                    <input class="form-check-input" type="checkbox" name="size" th:value="${singlesize.sizeID}" id="sizeID" th:field="*{sizeID}">
+                                    <label class="form-check-label" for="sizeID" th:text="${singlesize.size}">
+
+                                    </label>
+                                </div>
+                            </div>
+                            <div>
+                                <hr>
+                                <button type="submit" class="btn btn-outline-dark">Filter</button>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="col-lg-10 col-md-12 order-first order-lg-2">
+                        <div class="row" th:if="${productslength}>0">
+                            <div class="col-sm-12" align="right">
+                                <span>Page <span th:text="${currentpage}"></span>-<Span th:text="${totalpages}"></span></span>
+                                <a th:href="@{${'/showproducts/'+ id+'/'+ iterator}}" class="btn btn-dark m-2" th:each="iterator:${PagesButtons}" th:text="${iterator}"></a>
+                            </div>
+                            <div class="col-lg-3 col-md-6 col-sm-6 mb-5" align="center" th:each="singleproduct:${products}">
+                                <div class="card" style="width: 18rem;">
+                                    <a th:href="@{'/productdetails/'+ ${singleproduct.productID}}"><img th:src="@{'/uploads/'+ ${singleproduct.photo}}" 
+                                                                                                        class="card-img-top productimage" alt="products"/></a>
+                                    <!--                                    <button th:if="${userwishlist}==0" type="button" th:onclick="'javascript:addtowishlist(' + ${productID} + ');'" class="btn p-0 badge rounded-circle bg-light m-1" style="position: absolute;top:0;right: 0;box-shadow: rgba(60, 64, 67, 0.3) 0px 1px 2px 0px, rgba(60, 64, 67, 0.15) 0px 2px 6px 2px;"><i class="fa fa-heart-o fa-lg text-dark" style="font-weight: bold" aria-hidden="true" id='heart1'></i></button>
+                                                                        <button th:if="${userwishlist}==1" type="button" th:onclick="'javascript:removefromwishlist(' + ${productID} + ');'" class="btn p-0 badge rounded-circle bg-light m-1" style="position: absolute;top:0;right: 0;box-shadow: rgba(60, 64, 67, 0.3) 0px 1px 2px 0px, rgba(60, 64, 67, 0.15) 0px 2px 6px 2px;"><i class="fa fa-heart fa-lg text-danger" style="font-weight: bold" aria-hidden="true" id='heart2'></i></button>-->
+
+                                    <div class="card-body">
+                                        <a th:href="@{'/productdetails/'+ ${singleproduct.productID}}"><h3 class="card-title" th:text="${singleproduct.brandID.brand}"></h3></a>
+                                        <p style="font-size: 1rem" class="card-text" href="productDetails" th:text="${singleproduct.details}"></p>
+                                        <div class="col-sm-9 mb-3">
+                                            <span class="fa fa-star checked"></span>
+                                            <span class="fa fa-star checked"></span>
+                                            <span class="fa fa-star checked"></span>
+                                            <span class="fa fa-star checked"></span>
+                                            <span class="fa fa-star checked"></span>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-12">
+                                                <label><b>Rs <span th:text="${singleproduct.offerPrice}"></span> </b>
+                                                    <del style="color:red" th:text="${singleproduct.price}"></del>
+                                                    (<span th:text="${singleproduct.discount}"></span>% OFF)
+                                                </label>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-3 mb-5" align="center" th:each="singlevarientproduct:${productvarients}">
+                                <div class="card" style="width: 18rem;">
+                                    <a th:href="@{'/productdetails/'+ ${singlevarientproduct.productID.productID}}"><img th:src="@{'/uploads/'+ ${singlevarientproduct.photo}}" 
+                                                                                                                         class="card-img-top" alt="products"/></a>
+                                    <div class="card-body">
+                                        <a th:href="@{'/productdetails/'+ ${singlevarientproduct.productID.productID}}"><h3 class="card-title" th:text="${singlevarientproduct.productID.brandID.brand}"></h3></a>
+                                        <p style="font-size: 1rem" class="card-text" href="productDetails" th:text="${singlevarientproduct.productID.details}"></p>
+                                        <div class="col-sm-9 mb-3">
+                                            <span class="fa fa-star checked"></span>
+                                            <span class="fa fa-star checked"></span>
+                                            <span class="fa fa-star checked"></span>
+                                            <span class="fa fa-star checked"></span>
+                                            <span class="fa fa-star checked"></span>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-12">
+                                                <label><b>Rs <span th:text="${singlevarientproduct.productID.offerPrice}"></span> </b>
+                                                    <del style="color:red" th:text="${singlevarientproduct.price}"></del>
+                                                    (<span th:text="${singlevarientproduct.productID.discount}"></span>% OFF)
+                                                </label>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-12 d-grid">
+                                                <button class="btn btn-outline-dark fa fa-heart-o"> WISHLIST </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row" th:if="${productslength}==0">
+                            <div class="col-sm-12 mb-5">
+                                <div class="alert alert-dark" role="alert">
+                                    No Products Found !
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!--                    <div class="row">
+                                            <div class="col-sm-12" align="right">
+                                                <span>Page <span th:text="${currentpage}"></span>-<Span th:text="${totalpages}"></span></span>
+                                                <a th:href="@{${'/showproducts/'+ id+'/'+ iterator}}" class="btn btn-dark m-2" th:each="iterator:${PagesButtons}" th:text="${iterator}"></a>
+                                            </div>
+                                        </div>-->
+                </div>
+            </div>
+        </section>
+
+        <div th:replace="~{publicFooter :: footer}"></div>
+    </body>
+</html>

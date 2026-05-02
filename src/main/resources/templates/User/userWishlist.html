@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <title></title>
+        <template th:replace="~{publicHeader :: header}"></template>
+
+        <style>
+
+            .leftsection{
+                padding:90px 40px 0px 40px;
+                background-color: #C58B59;
+            }
+
+            .category{
+                background-color:black;
+                border-radius: 20px;
+            }
+
+            .categoryname{
+                color:white;
+            }
+
+            .logo1{
+                width: 70px;
+                height: 70px;
+            }
+
+            .checked {
+                color: orange;
+            }
+
+
+        </style>
+    </head>
+    <body>
+
+        <div th:replace="~{publicNavbar :: navbar}"></div>
+
+        <section style="margin-top:128px;margin-bottom: 125px">
+            <div class="container">
+                <div class="row">
+                    <div class="col-sm-12 col-md-12 col-lg-3" >
+                        <th:block th:replace="~{User/userSidebar :: usersidebar}">
+
+                        </th:block>
+                    </div>
+                    <div class="col-sm-12 col-md-12 col-lg-9" style="padding:30px;box-shadow: rgba(9, 30, 66, 0.25) 0px 4px 8px -2px, rgba(9, 30, 66, 0.08) 0px 0px 0px 1px;">
+                        <h2 class="text-center mb-5" style="font-weight: bold">My Wishlist</h2>
+                        <div class="row" th:if="${wishlistlength}>0">
+                            <div class="col-sm-4 mb-3"  th:each="singlewishlist,iterator:${wishlistproducts}">
+                                <div class="card" >
+                                    <div class="card-body" align="center">
+                                        <a th:onclick="'javascript:removefromwishlist(' + ${singlewishlist.productID.productID} + ')'" class="position-absolute top-0 start-100 translate-middle p-0 bg-dark rounded-circle cursor">
+                                            <i class="fa fa-times fa-lg text-white" aria-hidden="true"></i>
+                                        </a>
+                                        <a th:href="@{'/productdetails/'+ ${singlewishlist.productID.productID}}"><h6 style="font-weight: bold" class="card-title text-center" th:text="${singlewishlist.productID.Details}"></h6></a>
+                                        <a th:href="@{'/productdetails/'+ ${singlewishlist.productID.productID}}"><img th:src="@{'/uploads/'+ ${singlewishlist.productID.photo}}" class="img-fluid" alt="productphoto" width="53" height="80"/></a>
+                                        <h6 class="card-subtitle mb-2 mt-2" style="font-weight: bold">Rs <span th:text="${singlewishlist.productID.offerPrice}">999</span></h6>
+
+                                        <form th:action="@{/user/selection}" method="post" th:object="${SELECTION}">
+                                            
+                                            <div class="mb-3">
+                                                <input type="hidden" class="form-control"  name="productID" id="productID" th:value="${singlewishlist.productID.productID}">
+                                            </div>
+                                            
+                                            <select class="form-select mt-2 mb-2" th:field="*{sizeID}">
+                                                <option th:each="size : ${sizes}" th:value="${size.sizeID}" th:text="${size.Size}"></option>
+                                            </select>
+                                            
+                                            <div class="container mb-2">
+                                                <div class="row" style="padding:8px;border:solid 1px #dfdbdb;border-radius: 5px">
+                                                    <div class="col-sm-4">
+                                                        <a th:onclick="'javascript:lessQuantity(' + ${iterator.index +1} + ');'"><i class="fa fa-minus-circle fa-lg cursor" aria-hidden="true"></i></a>
+                                                    </div>
+                                                    <div class="col-sm-4">
+                                                        <input class="quantity" type="number" th:value="1" min="1" max="183" th:id="${iterator.index +1}" th:field="*{quantity}">
+                                                    </div>
+                                                    <div class="col-sm-4">
+                                                        <a th:onclick="'javascript:moreQuantity(' + ${iterator.index +1} + ');'"><i class="fa fa-plus-circle fa-lg cursor" aria-hidden="true"></i></a>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="d-grid">
+                                                <button type="submit" class="btn btn-outline-dark">Add to Cart</button>
+                                            </div>
+                                        </form>
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row" th:if="${wishlistlength}==0">
+                            <div class="col-sm-4">
+
+                            </div>
+                            <div class="col-sm-4" align="center">
+                                <img src="/images/wishlist.png" class="img-fluid mt-3 mb-2" alt="gift" width="100" height="100">
+                                <p>Your wish is our command but</p>
+                                <p>you haven’t wishlisted any products.</p>
+                                <h6 style="font-weight: bold">You can wishlist products and buy them later</h6>
+                                <a href="/" class="btn btn-dark">View Products</a>
+                            </div>
+                            <div class="col-sm-4">
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div th:replace="~{publicFooter :: footer}"></div>
+</body>
+</html>

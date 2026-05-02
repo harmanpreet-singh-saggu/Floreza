@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <title></title>
+        <template th:replace="~{publicHeader :: header}"></template>
+
+        <style>
+
+            .leftsection{
+                padding:90px 40px 0px 40px;
+                background-color: #C58B59;
+            }
+
+            .category{
+                background-color:black;
+                border-radius: 20px;
+            }
+
+            .categoryname{
+                color:white;
+            }
+
+            .logo1{
+                width: 70px;
+                height: 70px;
+            }
+
+            .checked {
+                color: orange;
+            }
+
+
+        </style>
+    </head>
+    <body>
+
+        <div th:replace="~{publicNavbar :: navbar}"></div>
+
+        <section style="margin-top:128px;margin-bottom: 225px">
+            <div class="container">
+                <div class="row">
+                    <div class="col-sm-12 mb-5" align="center">
+                        <h1>Cart</h1>
+                        <a href="/">Continue Shopping</a>
+                    </div>
+                </div>
+                <div th:if="${cartproductslength}>0">
+                    <div class="row" >
+                        <div class="col-sm-12 mb-5">
+                            <div class="table-responsive">
+                                <table class="table text-center">
+                                    <thead>
+                                        <tr>
+                                            <th scope="col">Item</th>
+                                            <th scope="col">Item Details</th>
+                                            <th scope="col">Price</th>
+                                            <th scope="col">Quantity</th>
+                                            <th scope="col">Size</th>
+                                            <th scope="col">Total</th>
+                                            <th scope="col"></th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr th:each="singlecartitem,iterator:${cartproducts}" align="center">
+                                            <td><img th:src="@{'/uploads/'+ ${singlecartitem.productID.photo}}" 
+                                                     class="card img-fluid" style="width:70px;height:90px"  alt=""/></td>
+                                            <td th:text="${singlecartitem.productID.details}"></td>
+                                            <td><i class="fa fa-inr" aria-hidden="true"></i><label th:text="${singlecartitem.productID.offerPrice}"></label></td>
+                                            <!--                                    <td th:text="${singlecartitem.quantity}"></td>-->
+                                            <td>
+
+                                                <div class="container mb-2">
+                                                    <div class="row" style="padding:8px;border:solid 1px #dfdbdb;border-radius: 5px;width: 12rem">
+                                                        <div class="col-sm-4">
+                                                            <a th:onclick="'javascript:lessQuantity(' + ${iterator.index +1} + ',' + ${singlecartitem.cartID}+ ');'"><i class="fa fa-minus-circle fa-lg" aria-hidden="true"></i></a>
+                                                        </div>
+                                                        <div class="col-sm-4">
+                                                            <input class="quantity" type="number" th:value="${singlecartitem.quantity}" min="1" max="183" th:id="${iterator.index +1}">
+                                                        </div>
+                                                        <div class="col-sm-4">
+                                                            <a th:onclick="'javascript:moreQuantity(' + ${iterator.index +1}+ ',' + ${singlecartitem.cartID}+ ');'"><i class="fa fa-plus-circle fa-lg" aria-hidden="true"></i></a>
+                                                        </div>
+                                                    </div>
+                                                </div>
+
+                                            </td>
+                                            <td th:text="${singlecartitem.sizeID.size}"></td>
+                                            <td id="total"><i class="fa fa-inr" aria-hidden="true"></i><label th:text="${singlecartitem.quantity * singlecartitem.productID.offerPrice}"></label></td>
+                                            <td>
+                                                <form th:action="@{${'/user/deletecartitem/'+ singlecartitem.cartID}}" method="post">
+                                                    <button type="submit" class="btn" style="padding:7px 10px;border-radius: 50%;box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;color: black"><i class="fa fa-times" aria-hidden="true"></i></button>
+                                                </form>
+                                            </td>
+                                        </tr>
+
+                                    </tbody>
+                                </table>
+                            </div>
+
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-4">
+
+                        </div>
+                        <div class="col-sm-4">
+
+                        </div>
+                        <div class="col-sm-4">
+                            <table class="table text-center table-bordered">
+                                <tbody>
+
+                                    <tr>
+                                        <th scope="col">Subtotal</th>
+                                        <td scope="col">Rs <label th:text="${totalprice}" id="itemprice"></label></td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="col">No of Items</th>
+                                        <td scope="col"><label th:text="${totalitems}"></label></td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="col">Address</th>
+                                        <td scope="col">
+                                            <input type="text" id="address" class="form-control" placeholder="Delivery Address">
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="col">City</th>
+                                        <td scope="col">
+                                            <input type="text" id="city" class="form-control" placeholder="City">
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="col">Country</th>
+                                        <td scope="col">
+                                            <input type="text" id="country" class="form-control" placeholder="Country">
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <th scope="col">Pincode</th>
+                                        <td scope="col">
+                                            <input type="number" id="pincode" class="form-control" placeholder="Enter Pincode" onchange="pincode()">
+                                        </td>
+                                    </tr>
+
+                                    <tr id="shipcharge" style="display: none">
+                                        <th scope="col">Shipping Charges</th>
+                                        <td scope="col" id="charges"></td>
+                                    </tr>
+
+                                    <tr>
+                                        <th scope="col">Grand Total</th>
+                                        <td scope="col">Rs <label th:text="${totalprice}" id="totalprice"></label></td>
+                                    </tr>
+                                    <tr>
+                                        <td scope="col" colspan="2">
+                                            <button type="button" class="btn btn-dark" onclick="paymentlogic()">Proceed to Checkout <i class="fa fa-check" aria-hidden="true"></i></button>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row mt-5 mb-5" th:if="${cartproductslength}==0">
+                    <div class="col-sm-12 mb-5">
+                        <div class="alert alert-dark" role="alert">
+                            No Items in the Cart
+                        </div>
+                    </div>
+                </div>      
+
+            </div>
+        </section>
+
+        <div th:replace="~{publicFooter :: footer}"></div>
+    </body>
+</html>

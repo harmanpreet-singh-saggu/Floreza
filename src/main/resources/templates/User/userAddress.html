@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <title></title>
+        <template th:replace="~{publicHeader :: header}"></template>
+
+        <style>
+
+            .leftsection{
+                padding:90px 40px 0px 40px;
+                background-color: #C58B59;
+            }
+
+            .category{
+                background-color:black;
+                border-radius: 20px;
+            }
+
+            .categoryname{
+                color:white;
+            }
+
+            .logo1{
+                width: 70px;
+                height: 70px;
+            }
+
+            .checked {
+                color: orange;
+            }
+
+
+        </style>
+    </head>
+    <body>
+
+        <div th:replace="~{publicNavbar :: navbar}"></div>
+
+        <section style="margin-top:128px;margin-bottom: 125px">
+            <div class="container">
+                <div class="row">
+                    <div class="col-sm-12 col-md-12 col-lg-3" >
+                        <th:block th:replace="~{User/userSidebar :: usersidebar}">
+
+                        </th:block>
+                    </div>
+                    <div class="col-sm-12 col-md-12 col-lg-9" style="padding:30px;box-shadow: rgba(9, 30, 66, 0.25) 0px 4px 8px -2px, rgba(9, 30, 66, 0.08) 0px 0px 0px 1px;">
+                        <h2 class="text-center mb-5" style="font-weight: bold">Delivery Address</h2>
+                        <div class="row" th:if="${addresslength}>0">
+                            <div class="col-sm-4 mb-3"  th:each="singleaddress,iterator:${addresses}">
+                                <div class="card" style="width: 18rem;">
+                                    <button type="button" class="btn p-0 badge rounded-circle bg-light m-1" style="position: absolute;top:0;right: 0;box-shadow: rgba(60, 64, 67, 0.3) 0px 1px 2px 0px, rgba(60, 64, 67, 0.15) 0px 2px 6px 2px;"><i class="fa fa-pencil fa-lg text-dark" style="font-weight: bold" aria-hidden="true" id='heart2'></i></button>
+                                    <div class="card-body">
+                                        <h5 class="card-title"><label th:text="${singleaddress.userID.firstname}"></label> <label th:text="${singleaddress.userID.lastname}"></label></h5>
+                                        <p class="card-subtitle" th:text="${singleaddress.address}"></p>
+                                        <p class="card-subtitle" th:text="${singleaddress.city}"></p>
+                                        <p class="card-subtitle" th:text="${singleaddress.country}"></p>
+                                        <p class="card-subtitle" th:text="${singleaddress.userID.mobile}"></p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row" th:if="${addresslength}==0">
+                            <div class="col-sm-4">
+
+                            </div>
+                            <div class="col-sm-4" align="center">
+                                <img src="/images/wishlist.png" class="img-fluid mt-3 mb-2" alt="gift" width="100" height="100">
+                                <p>Your address is not added yet</p>
+                                <h6 style="font-weight: bold">You can wishlist products and buy them later</h6>
+                                <a href="/" class="btn btn-dark">View Products</a>
+                            </div>
+                            <div class="col-sm-4">
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div th:replace="~{publicFooter :: footer}"></div>
+    </body>
+</html>

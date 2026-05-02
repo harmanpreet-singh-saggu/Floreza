@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title></title>
+        <template th:replace="~{Admin/adminHeader :: adminheader}"></template>
+
+        <script>
+
+            var output = "";
+            var output2 = "";
+            var output3 = "";
+            var strchar = "";
+
+            // Get All Products
+            function getproducts()
+            {
+                var url = "./getproducts";
+                fetch(url)
+                        .then(response => response.text())
+                        .then(ans => renderAsHtml(ans));
+            }
+            function renderAsHtml(ans)
+            {
+                var obj = JSON.parse(ans);
+                console.log(obj);
+
+                for (var i = 0; i < obj.length; i++)
+                {
+                    let mainobj = obj[i];
+                    output += `<option value=` + mainobj.productID + `>` + mainobj.productName + `</option>`;
+
+                }
+                document.getElementById("productout").innerHTML = output;
+            }
+
+            // Get Product Photos
+            function getproductphotos()
+            {
+                var url = "./getproductphotos";
+                fetch(url)
+                        .then(response => response.text())
+                        .then(ans => renderAsHtml2(ans));
+            }
+            function renderAsHtml2(ans)
+            {
+                var obj = JSON.parse(ans);
+                console.log(obj);
+                var count = 1;
+                if (obj.length === 0)
+                {
+                    output2 += `
+                            <div class="alert alert-danger m-2" role="alert">
+                                No Photos
+                            </div>`;
+                    document.getElementById("out").innerHTML = output2;
+                    document.getElementById("productphotoid").value = "0";
+                } else
+                {
+                    output2 += `<table class="table table-hover table-bordered mt-5" >
+                                  <caption>Product Photos Table</caption>
+                                    <thead class="tablehead">
+                                        <tr>
+                                            <th class="text-center">Sr.No</th>
+                                            <th class="text-center">Product Name</th>
+                                            <th class="text-center">Photo</th>
+                                            <th class="text-center">Controls</th>
+                                        </tr>
+                                    </thead>
+                                 <tbody>`;
+                    for (var i = 0; i < obj.length; i++)
+                    {
+                        let mainobj = obj[i];
+                        output2 += `
+                                        <tr>
+                                            <td align="center">` + count + `</td>
+                                            <td align="center">` + mainobj.productID.productName + `</td>
+                                            <td align="center"><img src= "myuploads/` + mainobj.photo + `" class="img-fluid logo" width="100" height="100"></td>
+                                            <td class="text-center">
+                                                <button class="btn btn-danger" onclick="deleteproductphoto('` + mainobj.productPhotosID + `')">Delete <i class="fa fa-trash"></i></button>
+                                                <button class="btn btn-danger" data-bs-toggle='modal' data-bs-target='#photos' onclick="editproductphoto('` + mainobj.productPhotosID + `')">Edit <i class="fa fa-pencil"></i></button>
+                                            </td>
+                                        </tr>`;
+                        count++;
+                    }
+                    document.getElementById("out").innerHTML = output2;
+                    document.getElementById("productphotoid").value = "0";
+                }
+            }
+
+            // Add Product photo
+            function addproductphoto()
+            {
+                var productphotoid = document.getElementById("productphotoid").value;
+                var productID = document.getElementById("productout").value;
+                var photo = document.getElementById("photo").files[0];
+
+                var formdata = new FormData();
+                formdata.append("productphotoid", productphotoid);
+                formdata.append("productID", productID);
+                formdata.append("photo", photo);
+
+                var url = "./addproductphoto";
+
+                fetch(url, {method: "POST", body: formdata})
+                        .then(response => response.text())
+                        .then(ans => renderAsHtml3(ans));
+            }
+            function renderAsHtml3(ans)
+            {
+                console.log(ans);
+
+                if (ans.match("added"))
+                {
+                    swal({
+                        title: "Success!!",
+                        text: "Product Added Successfully",
+                        icon: "success",
+                        button: "OK"
+                    }).then((value) => {
+                        location.reload();
+                    });
+                } else
+                {
+                    swal({
+                        title: "Success!!",
+                        text: "Product Updated Successfully",
+                        icon: "success",
+                        button: "OK"
+                    }).then((value) => {
+                        location.reload();
+                    });
+                }
+            }
+
+            // Edit Product photo
+            function editproductphoto(id)
+            {
+                console.log(id);
+
+                var url = "./editproductphoto?id=" + id;
+
+                fetch(url)
+                        .then(response => response.text())
+                        .then(ans => renderAsHtml4(ans));
+            }
+            function renderAsHtml4(ans)
+            {
+                var obj = JSON.parse(ans);
+                console.log(obj);
+
+                document.getElementById("productphotoid").value = obj.productPhotoID;
+                document.getElementById("productout").value = obj.productID.productID;
+                document.getElementById("productimage").src = "myuploads/" + obj.photo;
+            }
+
+
+            //Delete Product
+            function deleteproductphoto(id)
+            {
+                var url = "./deleteproductphoto?id=" + id;
+
+                fetch(url)
+                        .then(response => response.text())
+                        .then(ans => renderAsHtml5(ans));
+            }
+            function renderAsHtml5(ans)
+            {
+                console.log(ans);
+
+                if (ans.match("failed"))
+                {
+                    swal({
+                        title: "Error!",
+                        text: "Some Error Occured",
+                        icon: "warning",
+                        button: "OK"
+                    });
+                } else
+                {
+                    swal({
+                        title: "Success!",
+                        text: "Product Deleted Successfully",
+                        icon: "success",
+                        button: "OK"
+                    }).then((value) => {
+                        location.reload();
+                    });
+
+                }
+
+            }
+
+        </script>
+    </head>
+    <body>
+        <div th:replace="~{Admin/adminSidebar :: sidebar}"></div>
+        <div class="content" style="margin-bottom: 47px">
+            <div class="container">
+                <div class="row" style="padding-left:124px">
+                    <div class="col-sm-12">
+                        <h1 class="text-center p-3" style="font-weight: bold">Product Photos</h1>
+                    </div>
+                </div>
+                <hr>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <table class="table table-striped table-bordered text-center mt-3">
+                            <thead>
+                                <tr>
+                                    <th>Sr.No</th>
+                                    <th>Product Name</th>
+                                    <th>Photo</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr th:each="singlephoto,iterator:${productphotos}" align="center">  
+
+                                    <td th:text="${iterator.index +1}"></td>
+
+                                    <td th:text="${singlephoto.productID.brandID.brand}"></td>
+
+                                    <td><img th:src="@{'/uploads/'+ ${singlephoto.photo}}" 
+                                             class="card img-fluid" style="width:70px" height="70px" alt=""/></td>
+
+                                    <td>
+                                        <div class="row">
+                                            <div class="col-sm-12" >
+                                                <form th:action="@{${'/admin/deleteproductphoto/'+ singlephoto.productPhotosID}}" method="post">
+                                                    <button type="submit" class="btn btn-outline-dark text-right m-1" target="_blank"><i class="fa fa-trash" aria-hidden="true"></i></button>
+                                                </form>
+
+                                                <form th:action="@{${'/admin/editproductphoto/'+ singlephoto.productPhotosID}}" method="post">
+                                                    <button type="submit" class="btn btn-outline-dark text-right m-1" target="_blank"><i class="fa fa-pencil" aria-hidden="true"></i></button>
+                                                </form>
+                                            </div>
+                                        </div>
+
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </body>
+</html>

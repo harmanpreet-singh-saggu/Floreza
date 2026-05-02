@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <title>TODO supply a title</title>
+        <template th:replace="~{publicHeader :: header}"></template>
+    </head>
+    <body>
+        <header th:fragment="usersidebar">
+            <table class="table table-bordered" style="padding:30px;box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px">
+                <tr style="box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px">
+                    <td style="font-size: 1.5rem;font-weight: bold">
+
+                        <div class="profile-pic">
+                            <img th:src="@{'/uploads/'+ ${userinfo.photo}}" class="img-fluid image" alt="productphoto" style="width:100px;height: 100px;border-radius: 50%"/>
+                            <div class="edit" style="background-color: white;padding:30px;border-radius: 50%">
+                                <a href="#" data-bs-toggle="modal" data-bs-target="#exampleModal">
+                                    <i class="fa fa-camera"></i>
+                                </a>
+                            </div>
+                        </div>
+                        Hello! <label th:text="${userinfo.firstname}"></label>
+                    </td>
+                </tr>
+                <tr>
+                    <td><i class="fa fa-user" aria-hidden="true"></i> <a href="/user/userprofile">My Profile</a></td>
+                </tr>
+                <tr>
+                    <td><i class="fa fa-map-marker" aria-hidden="true"></i> <a href="/user/useraddress">Delivery Address</a></td>
+                </tr>
+                <tr>
+                    <td><i class="fa fa-shopping-bag" aria-hidden="true"></i> <a href="/user/userorders">My Orders</a></td>
+                </tr>
+                <tr>
+                    <td><i class="fa fa-heart-o" aria-hidden="true"></i> <a href="/user/userwishlist">My Wishlist</a></td>
+                </tr>
+                <tr>
+                    <td><i class="fa fa-inr" aria-hidden="true"></i> My Credits</td>
+                </tr>
+                <tr>
+                    <td><i class="fa fa-unlock-alt" aria-hidden="true"></i> <a href="/user/userchangepassword">Change Password</a></td>
+                </tr>
+                <tr>
+                    <td><i class="fa fa-power-off" aria-hidden="true"></i><a th:href="@{/logout}" style="color:black"> Log Out</a></td>
+                </tr>
+            </table>
+
+            <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+                <div class="modal-dialog">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h1 class="modal-title fs-3" id="exampleModalLabel">Upload Photo</h1>
+                            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                        </div>
+                        <div class="modal-body">
+                            <form th:action="@{/user/changeprofilephoto}" method="post" enctype="multipart/form-data">
+                                <div id="box" th:if="${messagecontent}" th:classappend="${messagetype}" class="alert" role="alert">
+                                    <p th:text ="${messagecontent}"></p>
+
+                                </div>
+                                <div class="mb-3">
+                                    <label for="photo" class="form-label">Choose Profile Image</label>
+                                    <input type="file" name="file" class="form-control"  id="file">
+                                </div>
+                                <div align="center">
+                                    <button type="submit" class="btn btn-outline-dark">Upload</button>
+                                </div>
+                            </form>
+                        </div>
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-dark" data-bs-dismiss="modal">Close</button>
+                            
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+
+    </body>
+</html>

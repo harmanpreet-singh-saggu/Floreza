@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <title></title>
+        <template th:replace="~{publicHeader :: header}"></template>
+
+        <style>
+            .carousel-caption {
+                top: 0;
+                left:0;
+            }
+
+            .leftsection{
+                padding:90px 40px 0px 40px;
+                background-color: #C58B59;
+            }
+
+            .category{
+                background-color:#0E3F72;
+                border-radius: 20px;
+            }
+
+            .categoryname{
+                color:white;
+            }
+
+            .logo1{
+                width: 70px;
+                height: 70px;
+            }
+
+            .checked {
+                color: orange;
+            }
+
+            .productimage{
+                border:1px solid #0E3F72;
+                width: 671px;
+                height: 571px;
+            }
+            
+            .varientphoto{
+                border:1px solid #0E3F72;
+                width: 181px;
+                height: 90px;
+                margin-bottom: 20px;
+            }
+
+            .form-check-input
+            {
+                border-radius: 0px;
+            }
+
+            i{
+                margin: 10px;
+            }
+
+            .table td{
+                background-color: #FFECD3;
+                border:solid 1px black;
+            }
+        </style>
+    </head>
+    <body>
+        <div th:replace="~{publicNavbar :: navbar}"></div>
+
+        <div class="container-fluid" style="margin-top: 100px;margin-bottom: 85px">
+            <p>Home / Clothing / Men Clothing / Tshirts / <b><span  th:text="${product.brandID.brand}"></span> Tshirts</b></p>
+            <div class="row">
+                <div class="col-sm-7 col-md-12 col-lg-7">
+                    <div class="row">
+                        <div class="col-sm-6 mb-3" th:each="singlephoto:${productvarientphotos}">                            
+                            <img th:src="@{'/uploads/'+ ${singlephoto.photo}}" class="img-fluid productimage" alt="productphoto"/>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-5 col-md-12 col-lg-5" style="padding-left:30px;padding-right: 30px">
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <h1 style="font-size: 3rem;font-weight: bold" th:text="${product.brandID.brand}"></h1>
+                            <h5 th:text="${product.details}"></h5>
+                            <br>
+                            <h3>Rs. <span th:text="${product.offerPrice}">314</span> <del style="color: red" th:text="${product.price}">Rs. 899</del> (<span th:text="${product.discount}"></span>% Off)</h3> 
+                        </div>
+                    </div>
+                    <hr>            
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <h1 style="font-size: 1.5rem;font-weight: bold">Product Details</h1>
+                            <ul>
+                                <li th:each="singledetail:${productDetails}" th:text="${singledetail.value}"></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <hr>
+                    <div class="row">
+                        <div class="col-sm-12" th:if="${length}>0">
+                            <h1 style="font-size: 1.5rem;font-weight: bold">Colors Available</h1>
+                            <div class="row">
+                                <div class="col-sm-2" th:each="singlevarient:${productvarients}">
+                                    <abbr th:title="${singlevarient.colorID.color}"><a th:href="@{'/productvarientdetails/'+ ${singlevarient.productVarientID}+'/'+${productID}}"><img th:src="@{'/uploads/'+ ${singlevarient.photo}}" class="img-fluid varientphoto" alt="productphoto"/></a></abbr>
+                                </div>
+                                
+                                <div class="col-sm-2">
+                                    <abbr><a th:href="@{'/productdetails/'+${productID}}"><img th:src="@{'/uploads/'+ ${product.photo}}" class="img-fluid varientphoto" alt="productphoto"/></a></abbr>
+                                </div>
+                            </div>
+                            <hr>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <h1 style="font-size: 1.5rem;font-weight: bold">Size & Fit</h1>
+                            <ul>
+                                <li th:each="singledetail:${sizefit}" th:text="${singledetail.value}"></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <hr>
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <h1 style="font-size: 1.5rem;font-weight: bold">Material & Care</h1>
+                            <ul>
+                                <li th:each="singledetail:${materialcare}" th:text="${singledetail.value}"></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <hr>
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <h1 style="font-size: 1.5rem;font-weight: bold">Delivery</h1>
+                            <ul>
+                                <li>15 Working Days For Delivery In India</li>
+                                <li>20-25 Working Days For International Delivery</li>
+                                <li>For Express Delivery, Please Place Your Order Via Whatsapp-Bot (Additional Charges Applicable)</li>
+                                <li>For Delivery To Countries Other Than India, We Are Initially Taking Payments Only Of The Product Total. Delivery Charges Will Be Payable Once The Products Are Ready To Ship (For Delivery Charge Estimate Please Reach To Us Via Whatsapp Chatbot</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <hr>
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <h1 style="font-size: 1.5rem;font-weight: bold" class="mt-2 mb-3">Specifications</h1>
+                            <div class="row">
+                                <div class="col-sm-6" th:each="singlespecification:${specifications}">
+                                    <div><h6 style="font-weight: bold" th:text="${singlespecification.specificationCategoryID.categoryName}"></h6></div>
+                                    <div><p th:text="${singlespecification.value}"></p></div>
+                                    <hr>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <form th:action="@{/user/selection}" method="post" th:object="${SELECTION}">
+
+                                <div class="mb-3">
+                                    <input type="hidden" class="form-control"  name="productID" id="productID" th:value="${productID}">
+                                </div>
+                                
+                                <div class="row">
+                                    <div class="col-sm-6">
+                                        <h1 style="font-size: 1.5rem;font-weight: bold">Select Size</h1>
+                                        <select class="form-select mt-2 mb-2" th:field="*{sizeID}">
+                                            <option th:each="size : ${sizes}" th:value="${size.sizeID}" th:text="${size.Size}"></option>
+                                        </select>
+                                    </div>
+                                    <div class="col-sm-6">
+                                        <div class="container mb-2">
+                                            <h1 style="font-size: 1.5rem;font-weight: bold">Select Quantity</h1>
+                                            <div class="row" style="padding:1px;border:solid 1px #dfdbdb;border-radius: 5px">
+                                                <div class="col-sm-4" align="center">
+                                                    <a th:onclick="'javascript:less();'"><i class="fa fa-minus-circle fa-lg" aria-hidden="true"></i></a>
+                                                </div>
+                                                <div class="col-sm-4" align="center">
+                                                    <input class="quantity" type="number" th:value="1" min="1" max="183" id="quantity" th:field="*{quantity}">
+                                                </div>
+                                                <div class="col-sm-4" align="center">
+                                                    <a th:onclick="'javascript:more();'"><i class="fa fa-plus-circle fa-lg" aria-hidden="true"></i></a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row mt-5 mb-5">
+                                    <div class="col-sm-2 d-grid">
+                                        <button th:if="${userwishlist}==0" type="button" th:onclick="'javascript:addtowishlist(' + ${productID} + ');'" class="btn p-0 badge rounded-circle bg-light m-1" style="box-shadow: rgba(60, 64, 67, 0.3) 0px 1px 2px 0px, rgba(60, 64, 67, 0.15) 0px 2px 6px 2px;"><i class="fa fa-heart-o fa-lg text-dark" style="font-weight: bold" aria-hidden="true" id='heart1'></i></button>
+                                        <button th:if="${userwishlist}==1" type="button" th:onclick="'javascript:removefromwishlist(' + ${productID} + ');'" class="btn p-0 badge rounded-circle bg-light m-1" style="box-shadow: rgba(60, 64, 67, 0.3) 0px 1px 2px 0px, rgba(60, 64, 67, 0.15) 0px 2px 6px 2px;"><i class="fa fa-heart fa-lg text-danger" style="font-weight: bold" aria-hidden="true" id='heart2'></i></button>
+                                    </div>
+                                    <div class="col-sm-10 d-grid">
+                                        <button type="submit" class="btn btn-dark btn-lg m-1">Add To Cart <i class="fa fa-shopping-bag" aria-hidden="true"></i></button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div th:replace="~{publicFooter :: footer}"></div>
+    </body>
+</html>

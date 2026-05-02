@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <title></title>
+        <template th:replace="~{publicHeader :: header}"></template>
+
+        <style>
+
+            .leftsection{
+                padding:90px 40px 0px 40px;
+                background-color: #C58B59;
+            }
+
+            .category{
+                background-color:black;
+                border-radius: 20px;
+            }
+
+            .categoryname{
+                color:white;
+            }
+
+            .logo1{
+                width: 70px;
+                height: 70px;
+            }
+
+            .checked {
+                color: orange;
+            }
+
+
+        </style>
+    </head>
+    <body>
+
+        <div th:replace="~{publicNavbar :: navbar}"></div>
+
+        <section style="margin-top:128px;margin-bottom: 125px">
+            <div class="container">
+                <div class="row">
+                    <div class="col-sm-12 col-md-12 col-lg-3" >
+                        <th:block th:replace="~{User/userSidebar :: usersidebar}">
+
+                        </th:block>
+                    </div>
+                    <div class="col-sm-12 col-md-12 col-lg-9" style="padding:30px;box-shadow: rgba(9, 30, 66, 0.25) 0px 4px 8px -2px, rgba(9, 30, 66, 0.08) 0px 0px 0px 1px;">
+                        <h2 class="text-center mb-5" style="font-weight: bold">My Orders</h2>
+                        <div class="row" th:if="${orderslength}>0">
+                            <div class="col-sm-12 mb-3">
+                                <div class="table-responsive">
+                                    <table class="table text-center">
+                                        <thead>
+                                            <tr>
+                                                <th scope="col">Sr.No</th>
+                                                <th scope="col">Date</th>
+                                                <th scope="col">Order Status</th>
+                                                <th scope="col">Payment Status</th>
+                                                <th scope="col">Total Amount</th>
+                                                <th scope="col">Quantity</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr th:each="singleorder,iterator:${orders}" align="center">
+                                                <td th:text="${iterator.index +1}"></td>
+                                                <td th:text="${singleorder.date}"></td>
+                                                <td th:text="${singleorder.orderStatus}"></td>
+                                                <td th:text="${singleorder.paymentStatus}"></td>
+                                                <td th:text="${singleorder.totalAmount}"></td>
+                                                <td th:text="${singleorder.quantity}"></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row" th:if="${orderslength}==0">
+                            <div class="col-sm-4">
+
+                            </div>
+                            <div class="col-sm-4" align="center">
+                                <img src="/images/gift.png" class="img-fluid mt-3 mb-2" alt="gift" width="100" height="100">
+                                <p>You haven't placed any orders yet.</p>
+                                <p>We can't wait to have you as a customer.</p>
+                                <h6 style="font-weight: bold">Take a look at our products here</h6>
+                                <a href="/" class="btn btn-dark">View Products</a>
+                            </div>
+                            <div class="col-sm-4">
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div th:replace="~{publicFooter :: footer}"></div>
+    </body>
+</html>

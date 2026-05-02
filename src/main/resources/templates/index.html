@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <title></title>
+        <template th:replace="~{publicHeader :: header}"></template>
+
+        <style>
+
+            .leftsection{
+                padding:90px 40px 0px 40px;
+                background-color: #C58B59;
+            }
+
+            .category{
+                background-color:black;
+            }
+
+            .categoryname{
+                color:white;
+            }
+
+            .logo1{
+                width: 70px;
+                height: 70px;
+            }
+
+            .checked {
+                color: orange;
+            }
+
+            .zoom {
+                transition: transform .2s;
+            }
+
+            .zoom:hover {
+                transform: scale(1.1);
+            }
+        </style>
+    </head>
+    <body>
+
+        <div th:replace="~{publicNavbar :: navbar}"></div>
+
+        <section style="margin-top:68px;margin-bottom: 85px">
+            <div id="carouselExampleControls" class="carousel slide" data-bs-ride="carousel">
+                <div class="carousel-inner">
+                    <div class="carousel-item active">
+                        <img src="/images/8849617_3972497.jpg" class="img-fluid d-block w-100" alt="..." width="600px" height="800px">
+                    </div>
+                    <div class="carousel-item">
+                        <img src="/images/8849616_3972496.jpg" class="img-fluid d-block w-100" alt="..." width="600px" height="800px">
+                    </div>
+                    <div class="carousel-item">
+                        <img src="/images/8849622_398802222.jpg" class="img-fluid d-block w-100" alt="..." width="600px" height="800px">
+                    </div>
+                    <div class="carousel-item">
+                        <img src="/images/8849621_3972498.jpg" class="img-fluid d-block w-100" alt="..." width="600px" height="800px">
+                    </div>
+                    <div class="carousel-item">
+                        <img src="/images/17826908_5887977.jpg" class="img-fluid d-block w-100" alt="..." width="600px" height="800px">
+                    </div>
+                    <div class="carousel-item">
+                        <img src="/images/17826877_5887968.jpg" class="img-fluid d-block w-100" alt="..." width="600px" height="800px">
+                    </div>
+                    
+                    <div class="carousel-item">
+                        <img src="/images/17826907_5887975.jpg" class="img-fluid d-block w-100" alt="..." width="600px" height="800px">
+                    </div>
+                    <div class="carousel-item">
+                        <img src="/images/17826878_5887971.jpg" class="img-fluid d-block w-100" alt="..." width="600px" height="800px">
+                    </div>
+                </div>
+                <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleControls" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Previous</span>
+                </button>
+                <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleControls" data-bs-slide="next">
+                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                    <span class="visually-hidden">Next</span>
+                </button>
+            </div>
+
+            <div class="container-fluid">
+                <div class="row mt-5">
+                    <div class="col-sm-12" align="left">
+                        <h1 style="color:black;font-size: 2.0rem">ALL CATEGORIES</h1>
+                    </div>
+                </div>
+                <div class="row" style="padding:20px">
+                    <div class="col-lg-3 col-md-6 col-sm-6" align="center" style="margin-bottom: 20px">
+                        <div class="category">
+                            <div class="row" style="padding:30px">
+                                <div class="col-md-4" style="text-align:center">
+                                    <img class="img-fluid logo1" src="/images/laundry.png" alt="art & finance">
+                                </div>
+                                <div class="col-md-8" style="text-align:center">
+                                    <h4 class="categoryname">Cloths</h4>
+                                    <a class="btn btn-outline-light" href="/">Show All</a>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6 col-sm-6" align="center" style="margin-bottom: 20px">
+                        <div class="category">
+                            <div class="row" style="padding:30px">
+                                <div class="col-md-4" style="text-align:center">
+                                    <img class="img-fluid logo1" src="/images/sneakers.png" alt="finance">
+                                </div>
+                                <div class="col-md-8" style="text-align:center">
+                                    <h4 class="categoryname">Footwear</h4>
+                                    <a class="btn btn-outline-light" href="/">Show All</a>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6 col-sm-6" align="center" style="margin-bottom: 20px">
+                        <div class="category">
+                            <div class="row" style="padding:30px">
+                                <div class="col-md-4" style="text-align:center">
+                                    <img class="img-fluid logo1" src="/images/sunglasses.png" alt="C">
+                                </div>
+                                <div class="col-md-8" style="text-align:center">
+                                    <h4 class="categoryname">Sunglasses</h4>
+                                    <a class="btn btn-outline-light" href="/">Show All</a>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6 col-sm-6" align="center" style="margin-bottom: 20px">
+                        <div class="category">
+                            <div class="row" style="padding:30px">
+                                <div class="col-md-4" style="text-align:center">
+                                    <img class="img-fluid logo1" src="/images/perfumes.png" alt="C">
+                                </div>
+                                <div class="col-md-8" style="text-align:center">
+                                    <h4 class="categoryname">Perfumes</h4>
+                                    <a class="btn btn-outline-light" href="/">Show All</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6 col-sm-6" align="center" style="margin-bottom: 20px">
+                        <div class="category">
+                            <div class="row" style="padding:30px">
+                                <div class="col-md-4" style="text-align:center">
+                                    <img class="img-fluid logo1" src="/images/watches.png" alt="art & finance">
+                                </div>
+                                <div class="col-md-8" style="text-align:center">
+                                    <h4 class="categoryname">Watches</h4>
+                                    <a class="btn btn-outline-light" href="/">Show All</a>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6 col-sm-6" align="center" style="margin-bottom: 20px">
+                        <div class="category">
+                            <div class="row" style="padding:30px">
+                                <div class="col-md-4" style="text-align:center">
+                                    <img class=" img-fluid logo1" src="/images/jeans.png" alt="finance">
+                                </div>
+                                <div class="col-md-8" style="text-align:center">
+                                    <h4 class="categoryname">Jeans</h4>
+                                    <a class="btn btn-outline-light" href="/">Show All</a>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6 col-sm-6" align="center" style="margin-bottom: 20px">
+                        <div class="category">
+                            <div class="row" style="padding:30px">
+                                <div class="img-fluid col-md-4" style="text-align:center">
+                                    <img class="img-fluid logo1" src="/images/jewelry.png" alt="C">
+                                </div>
+                                <div class="col-md-8" style="text-align:center">
+                                    <h4 class="categoryname">Jewellery</h4>
+                                    <a class="btn btn-outline-light" href="/">Show All</a>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                    <div class="col-lg-3 col-md-6 col-sm-6" align="center" style="margin-bottom: 20px">
+                        <div class="category">
+                            <div class="row" style="padding:30px">
+                                <div class="col-md-4" style="text-align:center">
+                                    <img class="img-fluid logo1" src="/images/dresses.png" alt="C">
+                                </div>
+                                <div class="col-md-8" style="text-align:center">
+                                    <h4 class="categoryname">Dresses</h4>
+                                    <a class="btn btn-outline-light" href="/">Show All</a>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="container-fluid">
+                <div class="row mt-3 mb-3">
+                    <div class="col-sm-12" align="left">
+                        <h1 style="color:black;font-size: 2.0rem">FEATURED PRODUCTS</h1>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-lg-3 col-md-6 col-sm-6 mb-5" align="center" th:each="singleproduct:${products}">
+                        <div class="card" style="width: 20rem;">
+                            <a class="zoom" th:href="@{'/productdetails/'+ ${singleproduct.productID}}"><img th:src="@{'/uploads/'+ ${singleproduct.photo}}" 
+                                                                                                             class="card-img-top" alt="products"/></a>
+<!--                            <button th:if="${userwishlist}==0" type="button" th:onclick="'javascript:addtowishlist(' + ${productID} + ');'" class="btn p-0 badge rounded-circle bg-light m-1" style="position: absolute;top:0;right: 0;box-shadow: rgba(60, 64, 67, 0.3) 0px 1px 2px 0px, rgba(60, 64, 67, 0.15) 0px 2px 6px 2px;"><i class="fa fa-heart-o fa-lg text-dark" style="font-weight: bold" aria-hidden="true" id='heart1'></i></button>
+                            <button th:if="${userwishlist}==1" type="button" th:onclick="'javascript:removefromwishlist(' + ${productID} + ');'" class="btn p-0 badge rounded-circle bg-light m-1" style="position: absolute;top:0;right: 0;box-shadow: rgba(60, 64, 67, 0.3) 0px 1px 2px 0px, rgba(60, 64, 67, 0.15) 0px 2px 6px 2px;"><i class="fa fa-heart fa-lg text-danger" style="font-weight: bold" aria-hidden="true" id='heart2'></i></button>-->
+                            
+                            <div class="card-body">
+                                <h4 class="card-title" th:text="${singleproduct.brandID.brand}"></h4>
+                                <a class="card-text" th:href="@{'/productdetails/'+ ${singleproduct.productID}}" th:text="${singleproduct.details}">Mens Winter Leather Jacket</a>
+                                <div class="col-sm-9 mb-3">
+                                    <span class="fa fa-star checked"></span>
+                                    <span class="fa fa-star checked"></span>
+                                    <span class="fa fa-star checked"></span>
+                                    <span class="fa fa-star checked"></span>
+                                    <span class="fa fa-star checked"></span>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <label><b>Rs <span th:text="${singleproduct.offerPrice}">299</span> <del style="color:red"><span th:text="${singleproduct.price}">499</span></del></b></label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div th:replace="~{publicFooter :: footer}"></div>
+
+    </body>
+</html>

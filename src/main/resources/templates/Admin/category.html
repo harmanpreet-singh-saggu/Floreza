@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <title></title>
+        <template th:replace="~{Admin/adminHeader :: adminheader}"></template>
+
+        <script>
+
+            var output = "";
+            var strchar = "";
+
+            var output2 = "";
+
+            // Get All Categories
+            function getcategory()
+            {
+                var url = "./getcategories";
+
+                fetch(url)
+                        .then(response => response.text())
+                        .then(ans => renderAsHtml(ans));
+            }
+            function renderAsHtml(ans)
+            {
+                var obj = JSON.parse(ans);
+                console.log(obj);
+
+
+                if (obj.length === 0)
+                {
+                    output += `<option value=0>Parent Category</option>`;
+                    document.getElementById("out").innerHTML = output;
+                } else
+                {
+                    output += `<option value=0>Parent Category</option>`;
+                    for (var i = 0; i < obj.length; i++)
+                    {
+                        let mainobj = obj[i];
+                        if (mainobj.parentid === 0)
+                        {
+                            output += `<option class="bold" value=` + mainobj.categoryID + `>` + mainobj.categoryName + `</option>`;
+                            recursive(mainobj.categoryID, obj);
+                            strchar = "";
+                        }
+
+                    }
+                    document.getElementById("out").innerHTML = output;
+                }
+            }
+
+            function recursive(categoryid, obj)
+            {
+                for (var i = 0; i < obj.length; i++)
+                {
+                    let mainobj = obj[i];
+                    if (mainobj.parentid === categoryid)
+                    {
+                        strchar += " - ";
+                        output += `<option value=` + mainobj.categoryID + `> &nbsp&nbsp&nbsp&nbsp` + strchar + mainobj.categoryName + `</option>`;
+                        recursive(mainobj.categoryID, obj);
+                        strchar = strchar.substring(0, strchar.length - 3);
+                    }
+                }
+            }
+
+
+            // Add Category
+            function addcategory()
+            {
+                var categoryid = document.getElementById("categoryid").value;
+                var categoryname = document.getElementById("categoryname").value;
+                var parentID = document.getElementById("out").value;
+                var categoryphoto = document.getElementById("categoryphoto").files[0];
+
+                var formdata = new FormData();
+                formdata.append("categoryid", categoryid);
+                formdata.append("categoryname", categoryname);
+                formdata.append("parentID", parentID);
+                formdata.append("categoryphoto", categoryphoto);
+
+                var url = "./addcategory";
+
+                fetch(url, {method: "POST", body: formdata})
+                        .then(response => response.text())
+                        .then(ans => renderAsHtml1(ans));
+            }
+            function renderAsHtml1(ans)
+            {
+                console.log(ans);
+                var obj = JSON.parse(ans);
+                console.log(obj);
+                if (obj.title === "Bad Request")
+                {
+                    swal({
+                        title: "Error!!",
+                        text: "Something wrong happens!!",
+                        icon: "error",
+                        button: "OK"
+                    });
+
+                } else
+                {
+                    swal({
+                        title: "Success!!",
+                        text: "Category Added Successfully",
+                        icon: "success",
+                        button: "OK"
+                    }).then((value) => {
+                        location.reload();
+                    });
+                }
+            }
+
+
+            function getallcategory()
+            {
+                var url = "./getcategories";
+
+                fetch(url)
+                        .then(response => response.text())
+                        .then(ans => renderAsHtml2(ans));
+            }
+            function renderAsHtml2(ans)
+            {
+                var obj = JSON.parse(ans);
+                console.log(obj);
+
+                if (obj.length === 0)
+                {
+                    output2 +=
+                            `<div class="alert alert-danger" role="alert">
+                                No Categories
+                            </div>
+                            `;
+                    document.getElementById("output").innerHTML = output2;
+                    document.getElementById("categoryid").value = "0";
+                } else
+                {
+                    output2 += `<ul id="myUL">`;
+                    for (var i = 0; i < obj.length; i++)
+                    {
+                        let mainobj = obj[i];
+                        if (mainobj.parentid === 0)
+                        {
+                            output2 += `
+                                        <li><span class="caret">` + mainobj.categoryName + `<a class="btn btn-outline-danger m-1" data-bs-toggle='modal' data-bs-target='#category' onclick="editcategory('` + mainobj.categoryID + `')">Edit</a><a class="btn btn-outline-danger" onclick="deletecategory('` + mainobj.categoryID + `')">Delete</a></span>`
+                            recursivecategory(mainobj.categoryID, obj);
+
+                            output2 += `</li>`;
+                        }
+
+                    }
+
+                    output2 += `</ul>`;
+                    document.getElementById("output").innerHTML = output2;
+                    document.getElementById("categoryid").value = "0";
+                }
+            }
+
+
+            function recursivecategory(categoryid, obj)
+            {
+                output2 += `<ul class="nested">`;
+                for (var i = 0; i < obj.length; i++)
+                {
+                    let mainobj = obj[i];
+                    if (mainobj.parentid === categoryid)
+                    {
+                        output2 += `
+                            <li><span class="caret">` + mainobj.categoryName + `<a class="btn btn-outline-danger m-1" data-bs-toggle='modal' data-bs-target='#category' onclick="editcategory('` + mainobj.categoryID + `')">Edit</a><a class="btn btn-outline-danger" onclick="deletecategory('` + mainobj.categoryID + `')">Delete</a></span>`
+                        recursivecategory(mainobj.categoryID, obj);
+                        output2 += `</li>`;
+                    }
+                }
+
+                output2 += `</ul>`;
+
+            }
+
+
+            // Edit Category
+            function editcategory(id)
+            {
+                console.log(id);
+
+                var url = "./editcategory?id=" + id;
+
+                fetch(url)
+                        .then(response => response.text())
+                        .then(ans => renderAsHtml3(ans));
+            }
+            function renderAsHtml3(ans)
+            {
+                console.log(ans);
+                var obj = JSON.parse(ans);
+                console.log(obj);
+
+                document.getElementById("categoryid").value = obj.categoryID;
+                document.getElementById("categoryname").value = obj.categoryName;
+                document.getElementById("out").value = obj.parentid;
+
+            }
+
+
+            //Delete Category
+            function deletecategory(id)
+            {
+                var url = "./deletecategory?id=" + id;
+
+                fetch(url)
+                        .then(response => response.text())
+                        .then(ans => renderAsHtml4(ans));
+            }
+            function renderAsHtml4(ans)
+            {
+                console.log(ans);
+
+                if (ans.match("failed"))
+                {
+                    swal({
+                        title: "Error!",
+                        text: "Some Error Occured",
+                        icon: "warning",
+                        button: "OK"
+                    });
+                } else
+                {
+                    swal({
+                        title: "Success!",
+                        text: "Deleted Successfully",
+                        icon: "success",
+                        button: "OK"
+                    }).then((value) => {
+                        location.reload();
+                    });
+
+                }
+
+            }
+        </script>
+
+    </head>
+    <body>
+        <div th:replace="~{Admin/adminSidebar :: sidebar}"></div>
+
+        <div class="content" style="margin-bottom: 47px">
+            <div class="container-fluid mt-3">
+                <div class="row" style="padding-left:124px">
+                    <div class="col-sm-12">
+                        <h1 class="text-center p-3" style="font-weight: bold">Categories</h1>
+                    </div>
+                </div>
+                <hr>
+                <div class="row">
+                    <div class="col-sm-12" align="right">
+                        <a th:href="@{/admin/addcategory}" class="btn btn-dark">Add Category <i class="fa fa-plus" aria-hidden="true"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="container" th:utext="${categories}">
+
+            </div>
+        </div>
+    </body>
+</html>

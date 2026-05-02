@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <title></title>
+        <template th:replace="~{Admin/adminHeader :: adminheader}"></template>
+    </head>
+    <body>
+        <div th:replace="~{Admin/adminSidebar :: sidebar}"></div>
+
+        <div class="container-fluid">
+            <div class="row" style="padding-left:124px">
+                <div class="col-sm-12">
+                    <h1 class="text-center p-3" style="font-weight: bold">Add / Edit Size</h1>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-5">
+
+                </div>
+                <div class="col-sm-4" style="margin-top: 80px">
+                    <form novalidate th:action="@{/admin/addsize}" method="post" th:object="${SIZE}" class="mt-3 mb-2">
+
+                        <div id="box" th:if="${messagecontent}" th:classappend="${messagetype}" class="alert" role="alert">
+                            <p th:text ="${messagecontent}"></p>
+
+                        </div>
+                        
+                        <div class="mb-3">
+                            <input type="hidden" class="form-control"  name="sizeID" id="sizeID" th:field="*{sizeID}">
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="sizeName" class="form-label" style="font-weight: bold">Size Name</label>
+                            <input type="text" class="form-control" th:classappend="${#fields.hasErrors('size') ? 'is-invalid' : ''}" name="sizeName" id="sizeName" placeholder="Size Name" required th:field="*{size}">
+                            <div class="invalid-feedback" th:each="e:${#fields.errors('size')}"th:text="${e}">
+
+                            </div>
+                        </div>
+
+                        <div class="mb-3 d-grid">
+                            <button type="submit" class="btn btn-dark">Add Size</button>
+                        </div>
+                    </form>
+                </div>
+                <div class="col-sm-3">
+
+                </div>
+            </div>
+        </div>
+    </body>
+</html>
